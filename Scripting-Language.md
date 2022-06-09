@@ -23,7 +23,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | Unknown | |
 | 13 | 8 | Unknown | |
-| 14 | 24 | Unknown | |
+| 14 | 24 | Vector3 | 3 control codes corresponding to (x, y, z) |
 | 15 | 2 | Unknown | |
 | 16 | 8 * (first four bytes) + 4 | `(int, int)[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
@@ -265,6 +265,11 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
+
+**Signature: `TURN([(int, int)08 unknown], [(int, int)0D unknown], [Vector3 unknown], [(int, int)10 unknown], [(int, int) unknown])`**
+
+Unknown function.
+
 ## `BLINK` (51)
 Parameter Code(s): 800A
 ## `FACE` (52)
