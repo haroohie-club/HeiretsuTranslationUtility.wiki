@@ -8,12 +8,12 @@ This is a document covering the inner-workings of the scripting language used in
 | 02 | Specified by first two bytes | Unknown | |
 | 03 | 12 | Unknown | An initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
-| 05 | 8 | Integer | Standard control structure |
+| 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | Unknown | |
 | 07 | 16 | Unknown | |
 | 08 | 8 | Unknown | |
 | 09 | 8 | Unknown | |
-| 0A | 4 | bool | 32-bit integer used as a boolean |
+| 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
 | 0C | 8 | Unknown | |
 | 0D | 8 | Unknown | |
@@ -25,10 +25,10 @@ This is a document covering the inner-workings of the scripting language used in
 | 13 | 8 | Unknown | |
 | 14 | 24 | Unknown | |
 | 15 | 2 | Unknown | |
-| 16 | 8 * (first four bytes) + 4 | int[] | Array of standard control structures |
+| 16 | 8 * (first four bytes) + 4 | `int[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
-| 19 | 8 | Unknown | |
+| 19 | 8 | `int` |  |
 | 1A | 8 | Unknown | |
 | 1B | 8 | Unknown | |
 | 1C | 2 | Unknown | |
