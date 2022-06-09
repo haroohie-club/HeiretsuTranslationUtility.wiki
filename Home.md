@@ -1,1 +1,1 @@
-Welcome to the HeiretsuTranslationUtility wiki!
+Reverse engineering documentation for Suzumiya Haruhi no Heiretsu.
