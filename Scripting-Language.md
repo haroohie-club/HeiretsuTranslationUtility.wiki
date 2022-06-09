@@ -132,9 +132,9 @@ Parameter Code(s): 0005
 ## `WAIT` (1B)
 Parameter Code(s): 8003
 
-**Signature: `WAIT([(TimeSpan timeToWait])`**
+**Signature: `WAIT([time/frames int timeToWait])`**
 
-Waits 1/100th of a second before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
+Waits an amount of time before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
 
 One can specify that the wait be an amount of `time` (0x200) or `frames` (0x201), which is what the first integer in the structure determines.
 
