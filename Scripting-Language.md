@@ -6,7 +6,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 00 | 4 | Unknown | |
 | 01 | 2 | Unknown | |
 | 02 | Specified by first two bytes | Unknown | |
-| 03 | 12 | Unknown | An initial control code followed by a standard control structure |
+| 03 | 12 | `int` | An initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | Unknown | |
@@ -63,7 +63,7 @@ Parameter Code(s):
 ## `EV_MODE` (06)
 Parameter Code(s): 000A, 8019
 
-Signature: `EV_MODE(bool evModeOn, [int-19 unknown])`
+**Signature: `EV_MODE(bool evModeOn, [int-19 unknown])`**
 
 Turns on (`EV_MODE(TRUE)`) or off (`EV_MODE(FALSE)`) "event mode." The common macro for this is:
 ```
@@ -88,7 +88,7 @@ Parameter Code(s): 8019
 ## `SCENE_SET` (0C)
 Parameter Code(s): 0005, 8005
 
-Signature: `SCENE_SET(int-05 secondFlagVal, [int-05 firstFlagVal])`
+**Signature: `SCENE_SET(int-05 secondFlagVal, [int-05 firstFlagVal])`**
 
 Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C` is set to the first). If the second value is not provided, `0x801F2C0B` is left unset. In practice, both values are always provided.
 
@@ -122,6 +122,11 @@ Parameter Code(s): 0005
 Parameter Code(s): 0005
 ## `WAIT` (1B)
 Parameter Code(s): 8003
+
+**Signature: `WAIT([int-03 timeToWait])`**
+
+Waits `60 * timeToWait` ticks before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
+
 ## `TEXT` (1C)
 Parameter Code(s): 0001, 0004, 0003, 8006
 ## `JUMP` (1D)
