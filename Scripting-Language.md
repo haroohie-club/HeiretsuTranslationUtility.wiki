@@ -87,6 +87,11 @@ Parameter Code(s):
 Parameter Code(s): 8019
 ## `SCENE_SET` (0C)
 Parameter Code(s): 0005, 8005
+
+Signature: `SCENE_SET(int-05 secondFlagVal, [int-05 firstFlagVal])`
+
+Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C` is set to the first). If the second value is not provided, `0x801F2C0B` is left unset. In practice, both values are always provided.
+
 ## `CON` (0D)
 Parameter Code(s): 0001, 8005
 ## `PRINT` (0E)
