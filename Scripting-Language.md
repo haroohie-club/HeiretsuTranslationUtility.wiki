@@ -8,18 +8,18 @@ This is a document covering the inner-workings of the scripting language used in
 | 02 | Specified by first two bytes | Unknown | |
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
-| 05 | 8 | `(int, int)` | Standard control structure |
+| 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | Unknown | |
 | 07 | 16 | Unknown | |
-| 08 | 8 | Unknown | |
+| 08 | 8 | `08int` | |
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
 | 0C | 8 | Unknown | |
-| 0D | 8 | Unknown | |
+| 0D | 8 | `0Dint` | |
 | 0E | 8 | Unknown | |
 | 0F | 16 | Unknown | |
-| 10 | 8 | Unknown | |
+| 10 | 8 | `10int` | |
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | Unknown | |
 | 13 | 8 | Unknown | |
@@ -28,7 +28,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 16 | 8 * (first four bytes) + 4 | `(int, int)[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
-| 19 | 8 | `(int, int)` |  |
+| 19 | 8 | `19int` |  |
 | 1A | 8 | Unknown | |
 | 1B | 8 | Unknown | |
 | 1C | 2 | Unknown | |
