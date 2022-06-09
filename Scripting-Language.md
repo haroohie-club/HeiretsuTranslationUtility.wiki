@@ -46,7 +46,7 @@ Parameters frequently have their values determined by a standard control structu
 | 0x304 | The value of a variable which the `value` parameter indexes in the script variables |
 
 # Commands
-Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`).
+Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
 
 ## `BACK` (00)
 Parameter Code(s): 8006
@@ -227,6 +227,11 @@ Parameter Code(s): 0005, 0005
 Parameter Code(s): 0005, 0005
 ## `EV_START` (42)
 Parameter Code(s): 0005, 8016, 8005, 8005
+
+**Signature: `EV_START(int-05 eventNumber, [int[] unknown], [int-05 unknown], [string unknownLabel])`**
+
+Starts playing event number `eventNumber` in the loaded MCB sub-archive. All other parameters have unknown functions at this time.
+
 ## `EV_STOP` (43)
 Parameter Code(s): 
 ## `IR_ID` (44)
