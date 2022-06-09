@@ -269,7 +269,7 @@ Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
 **Signature: `TURN<ENTITY>([(int, int)08 unknown], [(int, int)0D unknown], [Vector3 unknown], [(int, int)10 unknown], [(int, int) unknown])`**
 
-Unknown function (likely makes an entity turn some direction). `ENTITY` is required for the function to execute.
+Unknown function (likely makes an entity turn some direction). `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
 
 ## `BLINK` (51)
 Parameter Code(s): 800A
