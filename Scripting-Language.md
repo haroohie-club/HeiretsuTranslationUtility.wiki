@@ -3,7 +3,7 @@ This is a document covering the inner-workings of the scripting language used in
 # Parameters
 | Code | Length (bytes) | Type | Notes |
 |------|----------------|------|-------|
-| 00 | 4 | Unknown | |
+| 00 | 4 | `int` (`addr`) | Address to another command in the script; line numbers are used when actually writing the script |
 | 01 | 2 | Unknown | |
 | 02 | Specified by first two bytes | Unknown | |
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
@@ -24,7 +24,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 12 | 8 | Unknown | |
 | 13 | 8 | Unknown | |
 | 14 | 24 | `Vector3` | 3 control structures corresponding to (x, y, z) |
-| 15 | 2 | Unknown | |
+| 15 | 2 | `short` (varIndex) | Index into script variables |
 | 16 | 8 * (first four bytes) + 4 | `int[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
@@ -178,6 +178,12 @@ Parameter Code(s):
 Parameter Code(s): 0015, 800A, 8019, 8005
 ## `TOPIC_GET` (29)
 Parameter Code(s): 0015, 800A, 8019, 8005
+
+**Signature: `TOPIC_GET(short varIndex, [bool unknown], [19int unknown], [int unknown])`**
+**In Your Code: `TOPIC_GET(var variable, [bool unknown], [19int unknown], [int unknown])`**
+
+Gives the player the topic referenced. 
+
 ## `TOPIC_CHANGE` (2A)
 Parameter Code(s): 0015, 0015, 800A, 8019, 8005
 ## `TOPIC_VANISH` (2B)
