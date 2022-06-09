@@ -43,7 +43,7 @@ Parameters frequently have their values determined by a standard control structu
 | 0x300 | Literal integer value supplied |
 | 0x302 | Value at memory address `0x801FBA00 + 4 * (value - 0x2E3E)` |
 | 0x303 | Several possible memory locations based on `value` provided |
-| 0x304 | The value of a variable which the `value` parameter indexes in the script parameters |
+| 0x304 | The value of a variable which the `value` parameter indexes in the script variables |
 
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`).
@@ -127,6 +127,8 @@ Parameter Code(s): 8003
 
 Waits `60 * timeToWait` ticks before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
 
+While on the surface this seems simple, internally this command is a little weird. There is an initial control code that is set to `0x200` in all cases. The game, however, checks for `0x201`. Likely this code is incremented at some point but I don't see where so I thought I'd note it because it's pretty weird.
+
 ## `TEXT` (1C)
 Parameter Code(s): 0001, 0004, 0003, 8006
 ## `JUMP` (1D)
@@ -139,6 +141,21 @@ Parameter Code(s): 0000, 8002
 Parameter Code(s): 0015, 8002
 ## `SET` (21)
 Parameter Code(s): 0005, 0005
+
+**Signatures:**
+* **`SET(int-05 varToSet, int-05 value)`**
+* **`SET(string variableName, int-05 value)`**
+
+
+Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
+
+| Control Code | Function |
+|--------------|----------|
+| 0x302 | Sets memory address `0x801FBA00 + 4 * (varToSet - 0x2E3E)` to `value` |
+| 0x304 | Sets a variable indexed by `varToSet` into the script variables to `value` |
+
+0x302 corresponds to the first signature while 0x304 corresponds to the second.
+
 ## `ADD` (22)
 Parameter Code(s): 0005, 0005
 ## `SUB` (23)
