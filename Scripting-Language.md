@@ -14,6 +14,27 @@ This is a document covering the inner-workings of the scripting language used in
 | 08 | 8 | Unknown | |
 | 09 | 8 | Unknown | |
 | 0A | 4 | Boolean | 32-bit integer used as a boolean |
+| 0B | 8 | Unknown | |
+| 0C | 8 | Unknown | |
+| 0D | 8 | Unknown | |
+| 0E | 8 | Unknown | |
+| 0F | 16 | Unknown | |
+| 10 | 8 | Unknown | |
+| 11 | Specified by 8 * (first four bytes) + 4 | Unknown | |
+| 12 | 8 | Unknown | |
+| 13 | 8 | Unknown | |
+| 14 | 24 | Unknown | |
+| 15 | 2 | Unknown | |
+| 16 | Specified by 8 * (first four bytes) + 4 | Integer Array | Array of standard control structures |
+| 17 | 8 | Unknown | |
+| 18 | 8 | Unknown | |
+| 19 | 8 | Unknown | |
+| 1A | 8 | Unknown | |
+| 1B | 8 | Unknown | |
+| 1C | 2 | Unknown | |
+| 1D | Specified by first four bytes | Unknown | |
+| 29 | 8 | Unknown | |
+| 2A | 8 | Unknown | |
 
 Parameters frequently have their values determined by a standard control structure (one integer followed by a value). The most basic example of this can be seen in parameter type 0x05. The control codes effects are as follows:
 
