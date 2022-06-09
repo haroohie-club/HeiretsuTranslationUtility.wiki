@@ -98,6 +98,11 @@ Parameter Code(s): 0001, 8005
 Parameter Code(s): 0001, 8005
 ## `LOG` (0F)
 Parameter Code(s): 000A
+
+**Signature: `LOG(bool state)`**
+
+At one point, likely turned on script logging. However, this function is defunct in the release version of Heiretsu.
+
 ## `FI` (10)
 Parameter Code(s): 0003, 8019
 ## `FO` (11)
