@@ -1,1 +1,0 @@
-Reverse engineering documentation for Suzumiya Haruhi no Heiretsu.
