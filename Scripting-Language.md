@@ -20,12 +20,12 @@ This is a document covering the inner-workings of the scripting language used in
 | 0E | 8 | Unknown | |
 | 0F | 16 | Unknown | |
 | 10 | 8 | Unknown | |
-| 11 | Specified by 8 * (first four bytes) + 4 | Unknown | |
+| 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | Unknown | |
 | 13 | 8 | Unknown | |
 | 14 | 24 | Unknown | |
 | 15 | 2 | Unknown | |
-| 16 | Specified by 8 * (first four bytes) + 4 | Integer Array | Array of standard control structures |
+| 16 | 8 * (first four bytes) + 4 | Integer Array | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
 | 19 | 8 | Unknown | |
