@@ -5,7 +5,7 @@ This is a document covering the inner-workings of the scripting language used in
 |------|----------------|------|-------|
 | 00 | 4 | Unknown | |
 | 01 | 2 | Unknown | |
-| 02 | Specified by the first two bytes | Unknown | |
+| 02 | Specified by first two bytes | Unknown | |
 | 03 | 12 | Unknown | An initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
 | 05 | 8 | Integer | Standard control structure |
