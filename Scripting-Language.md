@@ -23,7 +23,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | Unknown | |
 | 13 | 8 | Unknown | |
-| 14 | 24 | Vector3 | 3 control structures corresponding to (x, y, z) |
+| 14 | 24 | `Vector3` | 3 control structures corresponding to (x, y, z) |
 | 15 | 2 | Unknown | |
 | 16 | 8 * (first four bytes) + 4 | `(int, int)[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
