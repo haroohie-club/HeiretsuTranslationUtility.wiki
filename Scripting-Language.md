@@ -25,7 +25,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 13 | 8 | Unknown | |
 | 14 | 24 | `Vector3` | 3 control structures corresponding to (x, y, z) |
 | 15 | 2 | Unknown | |
-| 16 | 8 * (first four bytes) + 4 | `(int, int)[]` | Array of standard control structures |
+| 16 | 8 * (first four bytes) + 4 | `int[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
 | 19 | 8 | `19int` |  |
@@ -67,7 +67,7 @@ Parameter Code(s):
 ## `EV_MODE` (06)
 Parameter Code(s): 000A, 8019
 
-**Signature: `EV_MODE(bool evModeOn, [(int, int) unknown])`**
+**Signature: `EV_MODE(bool evModeOn, [19int unknown])`**
 
 Turns on (`EV_MODE(TRUE)`) or off (`EV_MODE(FALSE)`) "event mode." The common macro for this is:
 ```
@@ -92,7 +92,7 @@ Parameter Code(s): 8019
 ## `SCENE_SET` (0C)
 Parameter Code(s): 0005, 8005
 
-**Signature: `SCENE_SET((int, int) secondFlagVal, [(int, int) firstFlagVal])`**
+**Signature: `SCENE_SET(int secondFlagVal, [int firstFlagVal])`**
 
 Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C` is set to the first). If the second value is not provided, `0x801F2C0B` is left unset. In practice, both values are always provided and are always literals.
 
@@ -152,7 +152,7 @@ Parameter Code(s): 0015, 8002
 Parameter Code(s): 0005, 0005
 
 **Signatures:**
-* **`SET((int, int) varToSet, (int, int) value)`**
+* **`SET(int varToSet, int value)`**
 
 
 Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
@@ -229,7 +229,7 @@ Parameter Code(s): 0005, 0005
 ## `EV_START` (42)
 Parameter Code(s): 0005, 8016, 8005, 8005
 
-**Signature: `EV_START((int, int) eventNumber, [(int, int)[] unknown], [(int, int) unknown], [(4, string) unknownLabel])`**
+**Signature: `EV_START(int eventNumber, [int[] unknown], [int unknown], [int (var) unknownLabel])`**
 
 Starts playing event number `eventNumber` in the loaded MCB sub-archive. All other parameters have unknown functions at this time.
 
@@ -267,7 +267,7 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
-**Signature: `TURN<ENTITY>([(int, int)08 unknown], [(int, int)0D unknown], [Vector3 unknown], [(int, int)10 unknown], [(int, int) unknown])`**
+**Signature: `TURN<ENTITY>([08int unknown], [0Dint unknown], [Vector3 unknown], [10int unknown], [int unknown])`**
 
 Unknown function (likely makes an entity turn some direction). `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
 
