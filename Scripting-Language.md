@@ -62,6 +62,19 @@ Parameter Code(s): 8019, 8006
 Parameter Code(s): 
 ## `EV_MODE` (06)
 Parameter Code(s): 000A, 8019
+
+Signature: `EV_MODE(bool evModeOn, [int-19 unknown])`
+
+Turns on (`EV_MODE(TRUE)`) or off (`EV_MODE(FALSE)`) "event mode." The common macro for this is:
+```
+EV_START(evtId)
+EV_MODE(TRUE)
+WAIT()
+EV_MODE(FALSE)
+```
+
+The optional parameter's function is currently unknown. It is only seen in the form `EV_MODE(FALSE, 2)`.
+
 ## `SITU_SET_ST` (07)
 Parameter Code(s): 8006
 ## `SITU_SET_END` (08)
