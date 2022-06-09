@@ -136,7 +136,7 @@ Parameter Code(s): 8003
 
 Waits 1/100th of a second before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
 
-While on the surface this seems simple, internally this command is a little weird. There is an initial control code that is set to `0x200` in all cases. The game, however, checks for `0x201`. Likely this code is incremented at some point but I don't see where so I thought I'd note it because it's pretty weird.
+One can specify that the wait be an amount of `time` (0x200) or `frames` (0x201), which is what the first integer in the structure determines.
 
 ## `TEXT` (1C)
 Parameter Code(s): 0001, 0004, 0003, 8006
