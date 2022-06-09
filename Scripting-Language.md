@@ -6,9 +6,9 @@ This is a document covering the inner-workings of the scripting language used in
 | 00 | 4 | Unknown | |
 | 01 | 2 | Unknown | |
 | 02 | Specified by first two bytes | Unknown | |
-| 03 | 12 | `int` | An initial control code followed by a standard control structure |
+| 03 | 12 | `TimeSpan` (time in hundredths/sec) | An initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
-| 05 | 8 | `int` | Standard control structure |
+| 05 | 8 | `(int, int)` | Standard control structure |
 | 06 | 8 | Unknown | |
 | 07 | 16 | Unknown | |
 | 08 | 8 | Unknown | |
@@ -25,10 +25,10 @@ This is a document covering the inner-workings of the scripting language used in
 | 13 | 8 | Unknown | |
 | 14 | 24 | Unknown | |
 | 15 | 2 | Unknown | |
-| 16 | 8 * (first four bytes) + 4 | `int[]` | Array of standard control structures |
+| 16 | 8 * (first four bytes) + 4 | `(int, int)[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
 | 18 | 8 | Unknown | |
-| 19 | 8 | `int` |  |
+| 19 | 8 | `(int, int)` |  |
 | 1A | 8 | Unknown | |
 | 1B | 8 | Unknown | |
 | 1C | 2 | Unknown | |
@@ -38,12 +38,12 @@ This is a document covering the inner-workings of the scripting language used in
 
 Parameters frequently have their values determined by a standard control structure (one integer followed by a value). The most basic example of this can be seen in parameter type 0x05. The control codes effects are as follows:
 
-| Control Code | Return Value |
-|--------------|--------------|
-| 0x300 | Literal integer value supplied |
-| 0x302 | Value at memory address `0x801FBA00 + 4 * (value - 0x2E3E)` |
-| 0x303 | Several possible memory locations based on `value` provided |
-| 0x304 | The value of a variable which the `value` parameter indexes in the script variables |
+| Control Code | Short Name | Return Value |
+|--------------|------------|--------------|
+| 0x300 (0) | Literal | Literal integer value supplied |
+| 0x302 (2) | Direct memory | Value at memory address `0x801FBA00 + 4 * (value - 0x2E3E)` |
+| 0x303 (3) | Mapped memory | Several possible memory locations based on `value` provided |
+| 0x304 (4) | Variable | The value of a variable which the `value` parameter indexes in the script variables |
 
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
@@ -63,7 +63,7 @@ Parameter Code(s):
 ## `EV_MODE` (06)
 Parameter Code(s): 000A, 8019
 
-**Signature: `EV_MODE(bool evModeOn, [int-19 unknown])`**
+**Signature: `EV_MODE(bool evModeOn, [(int, int) unknown])`**
 
 Turns on (`EV_MODE(TRUE)`) or off (`EV_MODE(FALSE)`) "event mode." The common macro for this is:
 ```
@@ -88,9 +88,9 @@ Parameter Code(s): 8019
 ## `SCENE_SET` (0C)
 Parameter Code(s): 0005, 8005
 
-**Signature: `SCENE_SET(int-05 secondFlagVal, [int-05 firstFlagVal])`**
+**Signature: `SCENE_SET((int, int) secondFlagVal, [(int, int) firstFlagVal])`**
 
-Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C` is set to the first). If the second value is not provided, `0x801F2C0B` is left unset. In practice, both values are always provided.
+Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C` is set to the first). If the second value is not provided, `0x801F2C0B` is left unset. In practice, both values are always provided and are always literals.
 
 ## `CON` (0D)
 Parameter Code(s): 0001, 8005
@@ -128,9 +128,9 @@ Parameter Code(s): 0005
 ## `WAIT` (1B)
 Parameter Code(s): 8003
 
-**Signature: `WAIT([int-03 timeToWait])`**
+**Signature: `WAIT([(TimeSpan timeToWait])`**
 
-Waits `60 * timeToWait` ticks before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
+Waits 1/100th of a second before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
 
 While on the surface this seems simple, internally this command is a little weird. There is an initial control code that is set to `0x200` in all cases. The game, however, checks for `0x201`. Likely this code is incremented at some point but I don't see where so I thought I'd note it because it's pretty weird.
 
@@ -148,8 +148,8 @@ Parameter Code(s): 0015, 8002
 Parameter Code(s): 0005, 0005
 
 **Signatures:**
-* **`SET(int-05 varToSet, int-05 value)`**
-* **`SET(string variableName, int-05 value)`**
+* **`SET((2, int) varToSet, (int, int) value)`**
+* **`SET((4, string) varToSet, (int, int) value)`**
 
 
 Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
@@ -228,7 +228,7 @@ Parameter Code(s): 0005, 0005
 ## `EV_START` (42)
 Parameter Code(s): 0005, 8016, 8005, 8005
 
-**Signature: `EV_START(int-05 eventNumber, [int[] unknown], [int-05 unknown], [string unknownLabel])`**
+**Signature: `EV_START((int, int) eventNumber, [(int, int)[] unknown], [(int, int) unknown], [(4, string) unknownLabel])`**
 
 Starts playing event number `eventNumber` in the loaded MCB sub-archive. All other parameters have unknown functions at this time.
 
