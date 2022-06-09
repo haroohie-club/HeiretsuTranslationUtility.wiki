@@ -317,6 +317,11 @@ Parameter Code(s): 000A, 8003
 Parameter Code(s): 
 ## `SMENU_LOCK` (6F)
 Parameter Code(s): 000A
+
+**Signature: `SMENU_LOCK(bool lock)`**
+
+Locks (`SMENU_LOCK(TRUE)`) or unlocks (`SMENU_LOCK(FALSE)`) the save menu. (Untested!)
+
 ## `LOOP_MIMIC` (70)
 Parameter Code(s): 
 ## `POINT_INVALID` (71)
