@@ -45,6 +45,10 @@ Parameters frequently have their values determined by a standard control structu
 | 0x303 (3) | Mapped memory | Several possible memory locations based on `value` provided |
 | 0x304 (4) | Variable | The value of a variable which the `value` parameter indexes in the script variables |
 
+## Entities
+
+Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`.
+
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
 
@@ -148,8 +152,7 @@ Parameter Code(s): 0015, 8002
 Parameter Code(s): 0005, 0005
 
 **Signatures:**
-* **`SET((2, int) varToSet, (int, int) value)`**
-* **`SET((4, string) varToSet, (int, int) value)`**
+* **`SET((int, int) varToSet, (int, int) value)`**
 
 
 Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
@@ -158,8 +161,6 @@ Straightforwardly, sets a variable or area in memory to a particular value. Whil
 |--------------|----------|
 | 0x302 | Sets memory address `0x801FBA00 + 4 * (varToSet - 0x2E3E)` to `value` |
 | 0x304 | Sets a variable indexed by `varToSet` into the script variables to `value` |
-
-0x302 corresponds to the first signature while 0x304 corresponds to the second.
 
 ## `ADD` (22)
 Parameter Code(s): 0005, 0005
@@ -253,9 +254,9 @@ Parameter Code(s): 0001, 0019, 800A, 0015
 ## `APPEAR` (4C)
 Parameter Code(s): 800A
 
-**Signature: `APPEAR(bool appear)`**
+**Signature: `APPEAR<ENTITY>([bool appear])`**
 
-Function is unknown.
+Presumably makes an entity appear or disappear.
 
 ## `PLACE` (4D)
 Parameter Code(s): 8014, 8010
@@ -266,9 +267,9 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
-**Signature: `TURN([(int, int)08 unknown], [(int, int)0D unknown], [Vector3 unknown], [(int, int)10 unknown], [(int, int) unknown])`**
+**Signature: `TURN<ENTITY>([(int, int)08 unknown], [(int, int)0D unknown], [Vector3 unknown], [(int, int)10 unknown], [(int, int) unknown])`**
 
-Unknown function.
+Unknown function (likely makes an entity turn some direction). `ENTITY` is required for the function to execute.
 
 ## `BLINK` (51)
 Parameter Code(s): 800A
