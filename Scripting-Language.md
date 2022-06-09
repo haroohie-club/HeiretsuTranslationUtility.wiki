@@ -180,9 +180,10 @@ Parameter Code(s): 0015, 800A, 8019, 8005
 Parameter Code(s): 0015, 800A, 8019, 8005
 
 **Signature: `TOPIC_GET(short varIndex, [bool unknown], [19int unknown], [int unknown])`**
-**In Your Code: `TOPIC_GET(var variable, [bool unknown], [19int unknown], [int unknown])`**
 
-Gives the player the topic referenced. 
+**In Your Code: `TOPIC_GET(var topic, [bool unknown], [19int unknown], [int unknown])`**
+
+Gives the player the topic referenced by `varIndex`/`topic`. The function of the other parameters is unknown.
 
 ## `TOPIC_CHANGE` (2A)
 Parameter Code(s): 0015, 0015, 800A, 8019, 8005
