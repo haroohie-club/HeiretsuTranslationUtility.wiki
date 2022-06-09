@@ -252,6 +252,11 @@ Parameter Code(s): 0005, 8019
 Parameter Code(s): 0001, 0019, 800A, 0015
 ## `APPEAR` (4C)
 Parameter Code(s): 800A
+
+**Signature: `APPEAR(bool appear)`**
+
+Function is unknown.
+
 ## `PLACE` (4D)
 Parameter Code(s): 8014, 8010
 ## `LOOK` (4E)
