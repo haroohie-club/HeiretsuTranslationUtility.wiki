@@ -1,0 +1,240 @@
+This is a document covering the inner-workings of the scripting language used in the script files (in `scr.bin`) of Suzumiya Haruhi no Heiretsu. This is possibly a common scripting language used in Shade games on the Wii.
+
+## BACK (00)
+Parameter Code(s): 8006
+## CBACK (01)
+Parameter Code(s): 
+## END (02)
+Parameter Code(s): 
+## LOOP_END (03)
+Parameter Code(s): 
+## FREE (04)
+Parameter Code(s): 8019, 8006
+## EXIT (05)
+Parameter Code(s): 
+## EV_MODE (06)
+Parameter Code(s): 000A, 8019
+## SITU_SET_ST (07)
+Parameter Code(s): 8006
+## SITU_SET_END (08)
+Parameter Code(s): 
+## DISP_RST (09)
+Parameter Code(s): 8019
+## SAVE (0A)
+Parameter Code(s): 
+## LOOP_ADV (0B)
+Parameter Code(s): 8019
+## SCENE_SET (0C)
+Parameter Code(s): 0005, 8005
+## CON (0D)
+Parameter Code(s): 0001, 8005
+## PRINT (0E)
+Parameter Code(s): 0001, 8005
+## LOG (0F)
+Parameter Code(s): 000A
+## FI (10)
+Parameter Code(s): 0003, 8019
+## FO (11)
+Parameter Code(s): 0003, 8019
+## FADE (12)
+Parameter Code(s): 0003, 000C, 8019
+## FT_EFCT_ST (13)
+Parameter Code(s): 8006
+## FT_EFCT_END (14)
+Parameter Code(s): 
+## OL (15)
+Parameter Code(s): 
+## OL_END (16)
+Parameter Code(s): 
+## WIPE (17)
+Parameter Code(s): 8006
+## WIPE_END (18)
+Parameter Code(s): 
+## BLUR (19)
+Parameter Code(s): 0005
+## FLEN (1A)
+Parameter Code(s): 0005
+## WAIT (1B)
+Parameter Code(s): 8003
+## TEXT (1C)
+Parameter Code(s): 0001, 0004, 0003, 8006
+## JUMP (1D)
+Parameter Code(s): 0000, 8002
+## VJUMP (1E)
+Parameter Code(s): 0005, 0007
+## CALL (1F)
+Parameter Code(s): 0000, 8002
+## TASK (20)
+Parameter Code(s): 0015, 8002
+## SET (21)
+Parameter Code(s): 0005, 0005
+## ADD (22)
+Parameter Code(s): 0005, 0005
+## SUB (23)
+Parameter Code(s): 0005, 0005
+## MW (24)
+Parameter Code(s): 000A
+## TW (25)
+Parameter Code(s): 0001, 801D, 8019, 8015
+## TNW (26)
+Parameter Code(s): 0001, 801D, 8019, 8015
+## TDEL (27)
+Parameter Code(s): 
+## TOPIC (28)
+Parameter Code(s): 0015, 800A, 8019, 8005
+## TOPIC_GET (29)
+Parameter Code(s): 0015, 800A, 8019, 8005
+## TOPIC_CHANGE (2A)
+Parameter Code(s): 0015, 0015, 800A, 8019, 8005
+## TOPIC_VANISH (2B)
+Parameter Code(s): 0015, 8005, 8019
+## TOPIC_USING (2C)
+Parameter Code(s): 0015
+## TOPIC_USE (2D)
+Parameter Code(s): 0015
+## CMNT (2E)
+Parameter Code(s): 0001, 8015, 0001, 8001, 8001, 801D
+## SELECT (2F)
+Parameter Code(s): 0001, 8015, 0001, 8001, 8001, 801D
+## CMNT2 (30)
+Parameter Code(s): 0001, 8001, 8001
+## SELECT2 (31)
+Parameter Code(s): 0001, 8001, 8001
+## DLG (32)
+Parameter Code(s): 0005
+## NAME_CHG (33)
+Parameter Code(s): 000D, 0005
+## UI (34)
+Parameter Code(s): 0005, 000A
+## UI_DATEPLACE (35)
+Parameter Code(s): 000A
+## BGM (36)
+Parameter Code(s): 0005, 800B, 8003, 8003
+## BGM_STOP (37)
+Parameter Code(s): 8003
+## SE (38)
+Parameter Code(s): 0005, 800B, 8003
+## SE_STOP (39)
+Parameter Code(s): 0005
+## CAM_ZOOM (3A)
+Parameter Code(s): 0012, 0012
+## CAM_SET (3B)
+Parameter Code(s): 0005, 000D
+## CAM_SET2 (3C)
+Parameter Code(s): 0005, 000D, 000D
+## CAM_MOVE (3D)
+Parameter Code(s): 8019, 8019, 800D, 800D, 8014, 8014, 8010, 8010, 8008, 8008, 8005, 8012
+## MAPCHG (3E)
+Parameter Code(s): 0005
+## MAPCHG_ID (3F)
+Parameter Code(s): 0015, 8019
+## MAPCHG_DT (40)
+Parameter Code(s): 0005, 0005
+## MAPCHG_SYS (41)
+Parameter Code(s): 0005, 0005
+## EV_START (42)
+Parameter Code(s): 0005, 8016, 8005, 8005
+## EV_STOP (43)
+Parameter Code(s): 
+## IR_ID (44)
+Parameter Code(s): 000D, 800E, 8018, 0005, 8001
+## IR_CHAP (45)
+Parameter Code(s): 0005
+## IR_START (46)
+Parameter Code(s): 8003, 8019, 8015, 801A, 8005
+## IR_STOP (47)
+Parameter Code(s): 
+## IRJUMP (48)
+Parameter Code(s): 0007
+## TIME (49)
+Parameter Code(s): 0005, 8019
+## HM (4A)
+Parameter Code(s): 0005, 8019
+## TL_ADD (4B)
+Parameter Code(s): 0001, 0019, 800A, 0015
+## APPEAR (4C)
+Parameter Code(s): 800A
+## PLACE (4D)
+Parameter Code(s): 8014, 8010
+## LOOK (4E)
+Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
+## GAZE (4F)
+Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
+## TURN (50)
+Parameter Code(s): 8008, 800D, 8014, 8010, 8005
+## BLINK (51)
+Parameter Code(s): 800A
+## FACE (52)
+Parameter Code(s): 0009, 8029, 802A
+## MOTION (53)
+Parameter Code(s): 0005, 8013, 8005, 8005, 8005
+## ALGO (54)
+Parameter Code(s): 0005
+## WALK (55)
+Parameter Code(s): 
+## AWAY (56)
+Parameter Code(s): 8005
+## OMK_SND (57)
+Parameter Code(s): 
+## OMK_MDL (58)
+Parameter Code(s): 
+## OMK_EVT (59)
+Parameter Code(s): 
+## OMK_DATA (5A)
+Parameter Code(s): 
+## MAPCHG_NEXT (5B)
+Parameter Code(s): 8019
+## SET_TIME (5C)
+Parameter Code(s): 0005, 0005
+## SET_EAR (5D)
+Parameter Code(s): 000A
+## CAM_SAV (5E)
+Parameter Code(s): 
+## DISP_CHG (5F)
+Parameter Code(s): 
+## NECK (60)
+Parameter Code(s): 8019
+## ABTSE (61)
+Parameter Code(s): 0005
+## EV_CHAP_LOOP (62)
+Parameter Code(s): 0005, 0019
+## CAM_QUAKE (63)
+Parameter Code(s): 8008, 8008, 8012, 8012, 8003, 8019
+## RANDOM (64)
+Parameter Code(s): 0005, 0005, 0005
+## MOVIE_PLAY (65)
+Parameter Code(s): 8005, 8019
+## STORY_END (66)
+Parameter Code(s): 
+## MAPMDLCHG (67)
+Parameter Code(s): 0005
+## TUTORIAL (68)
+Parameter Code(s): 
+## MENU_LOCK (69)
+Parameter Code(s): 000A
+## TURN2 (6A)
+Parameter Code(s): 8008, 800D, 0003, 8005
+## CAM_RESET (6B)
+Parameter Code(s): 
+## CAM_SET_PF (6C)
+Parameter Code(s): 000D, 8012
+## TALK (6D)
+Parameter Code(s): 000A, 8003
+## LOOP_CTU (6E)
+Parameter Code(s): 
+## SMENU_LOCK (6F)
+Parameter Code(s): 000A
+## LOOP_MIMIC (70)
+Parameter Code(s): 
+## POINT_INVALID (71)
+Parameter Code(s): 000A
+## SET_PFLAG (72)
+Parameter Code(s): 0015, 0005, 8019
+## SET_DV (73)
+Parameter Code(s): 000A
+## UI_PLACE (74)
+Parameter Code(s): 000A
+## DISP_RST_N (75)
+Parameter Code(s): 
+## TNW_NH (76)
+Parameter Code(s): 0001, 801D, 8019, 8015
