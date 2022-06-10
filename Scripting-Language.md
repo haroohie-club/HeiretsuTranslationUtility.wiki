@@ -4,7 +4,7 @@ This is a document covering the inner-workings of the scripting language used in
 | Code | Length (bytes) | Type | Notes |
 |------|----------------|------|-------|
 | 00 | 4 | `addr` | 32-bit integer address to another command in the script; line numbers are used when actually writing the script |
-| 01 | 2 | Unknown | |
+| 01 | 2 | `short` (`string`) | Much like type 15 (varIndex), this is short that indexes into the script variables but is reserved only for dialogue lines (literal strings). |
 | 02 | Specified by first two bytes | `if` | A conditional statement, the exact structure of which is described below |
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
