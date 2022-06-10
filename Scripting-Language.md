@@ -49,6 +49,37 @@ Parameters frequently have their values determined by a standard control structu
 
 Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`. Typically, the entities are type `Character` enums.
 
+## Conditionals
+
+Conditionals (parameter type 02) have the following structure:
+
+* The first two bytes describe the length of the full array in bytes
+* The second two bytes describe the number of conditions in the conditional
+
+Each condition is structured as two condition-specification bytes followed by two integers to compare. The condition specification bytes are described in the following tables:
+
+### Comparator Byte (First)
+Defines the comparison operator between the two bytes.
+
+| Byte | Function |
+|:----:|:--------:|
+| 0x83 | `value1 == value2` |
+| 0x84 | `value1 != value2` |
+| 0x85 | `value1 > value2` |
+| 0x86 | `value1 < value2` |
+| 0x87 | `value1 >= value2` |
+| 0x88 | `value1 <= value2` |
+| 0x89 | `value` |
+
+### Combining Byte (Second)
+Defines how the condition should be combined with the next condition.
+
+| Byte | Function |
+|:----:|:--------:|
+| 0x80 | `condition1 && condition2` |
+| 0x81 | `condition1 || condition2` |
+| 0x82 | `condition1` |
+
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
 
