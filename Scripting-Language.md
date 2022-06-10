@@ -16,7 +16,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
 | 0C | 8 | Unknown | |
-| 0D | 8 | `enum CHARACTER` | References a particular character model |
+| 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | Unknown | |
 | 0F | 16 | Unknown | |
 | 10 | 8 | `10int` | |
@@ -47,7 +47,7 @@ Parameters frequently have their values determined by a standard control structu
 
 ## Entities
 
-Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`. Typically, the entities are type `CHARACTER` enums.
+Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`. Typically, the entities are type `Character` enums.
 
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
@@ -222,7 +222,7 @@ Parameter Code(s): 0012, 0012
 ## `CAM_SET` (3B)
 Parameter Code(s): 0005, 000D
 
-**Signature: `CAM_SET(int unknown, CHARACTER character)`**
+**Signature: `CAM_SET(int unknown, Character character)`**
 
 Focuses the camera on a character specified by `character`.
 
