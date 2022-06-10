@@ -62,6 +62,11 @@ Parameter Code(s):
 Parameter Code(s): 
 ## `FREE` (04)
 Parameter Code(s): 8019, 8006
+
+**Signature: `FREE([19int unknown], [06int unknown])`**
+
+Free presumably "frees" the state and returns the player to the LOOP state. The parameters are unknown and are never used in game.
+
 ## `EXIT` (05)
 Parameter Code(s): 
 ## `EV_MODE` (06)
