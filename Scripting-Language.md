@@ -17,7 +17,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 0B | 8 | Unknown | |
 | 0C | 8 | Unknown | |
 | 0D | 8 | `enum Character` | References a particular character model |
-| 0E | 8 | Unknown | |
+| 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
 | 10 | 8 | `10int` | |
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
