@@ -77,7 +77,7 @@ Defines how the condition should be combined with the next condition.
 | Byte | Function |
 |:----:|:--------:|
 | 0x80 | `condition1 && condition2` |
-| 0x81 | `condition1 || condition2` |
+| 0x81 | `condition1 \|\| condition2` |
 | 0x82 | `condition1` |
 
 # Commands
