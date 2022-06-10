@@ -9,7 +9,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
-| 06 | 8 | Unknown | |
+| 06 | 8 | `06int` | |
 | 07 | 16 | Unknown | |
 | 08 | 8 | `08int` | |
 | 09 | 8 | Unknown | |
