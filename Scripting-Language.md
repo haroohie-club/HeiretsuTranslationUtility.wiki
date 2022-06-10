@@ -3,7 +3,7 @@ This is a document covering the inner-workings of the scripting language used in
 # Parameters
 | Code | Length (bytes) | Type | Notes |
 |------|----------------|------|-------|
-| 00 | 4 | `int` (`addr`) | Address to another command in the script; line numbers are used when actually writing the script |
+| 00 | 4 | `addr` | 32-bit integer address to another command in the script; line numbers are used when actually writing the script |
 | 01 | 2 | Unknown | |
 | 02 | Specified by first two bytes | `if` | A conditional statement, the exact structure of which is described below |
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
