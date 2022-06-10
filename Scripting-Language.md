@@ -16,7 +16,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
 | 0C | 8 | Unknown | |
-| 0D | 8 | `0Dint` | |
+| 0D | 8 | `enum CHARACTER` | References a particular character model |
 | 0E | 8 | Unknown | |
 | 0F | 16 | Unknown | |
 | 10 | 8 | `10int` | |
@@ -47,7 +47,7 @@ Parameters frequently have their values determined by a standard control structu
 
 ## Entities
 
-Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`.
+Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`. Typically, the entities are type `CHARACTER` enums.
 
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
@@ -221,6 +221,11 @@ Parameter Code(s): 0005
 Parameter Code(s): 0012, 0012
 ## `CAM_SET` (3B)
 Parameter Code(s): 0005, 000D
+
+**Signature: `CAM_SET(int unknown, CHARACTER character)`**
+
+Focuses the camera on a character specified by `character`.
+
 ## `CAM_SET2` (3C)
 Parameter Code(s): 0005, 000D, 000D
 ## `CAM_MOVE` (3D)
@@ -274,9 +279,9 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
-**Signature: `TURN<ENTITY>([08int unknown], [0Dint unknown], [Vector3 unknown], [10int unknown], [int unknown])`**
+**Signature: `TURN<ENTITY>([08int unknown], [CHARACTER character], [Vector3 unknown], [10int unknown], [int unknown])`**
 
-Unknown function (likely makes an entity turn some direction). `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
+Turns a character in a direction. Most parameters are unknown, but `character` turns the character toward a different character. `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
 
 ## `BLINK` (51)
 Parameter Code(s): 800A
