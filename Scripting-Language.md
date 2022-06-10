@@ -1,4 +1,4 @@
-This is a document covering the inner-workings of the scripting language used in the script files (in `scr.bin`) of Suzumiya Haruhi no Heiretsu. This is possibly a common scripting language used in Shade games on the Wii.
+This is a document covering the inner-workings of the scripting language used in the script files (in `scr.bin`) of Suzumiya Haruhi no Heiretsu. These script files control the main interactive scenes in the game. This is possibly a common scripting language used in Shade games on the Wii.
 
 # Parameters
 | Code | Length (bytes) | Type | Notes |
