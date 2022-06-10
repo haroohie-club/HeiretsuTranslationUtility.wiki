@@ -5,7 +5,7 @@ This is a document covering the inner-workings of the scripting language used in
 |------|----------------|------|-------|
 | 00 | 4 | `int` (`addr`) | Address to another command in the script; line numbers are used when actually writing the script |
 | 01 | 2 | Unknown | |
-| 02 | Specified by first two bytes | Unknown | |
+| 02 | Specified by first two bytes | `if` | A conditional statement, the exact structure of which is described below |
 | 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
@@ -147,6 +147,13 @@ One can specify that the wait be an amount of `time` (0x200) or `frames` (0x201)
 Parameter Code(s): 0001, 0004, 0003, 8006
 ## `JUMP` (1D)
 Parameter Code(s): 0000, 8002
+
+**Signature: `JUMP(addr address, [if conditional])`**
+
+**In Your Code: `JUMP(line_number, [if conditional])`**
+
+Jumps to a specified instruction address, or in its more human-readable state, to a particular line of code. The `conditional` parameter makes it so it jumps only if a particular condition is met.
+
 ## `VJUMP` (1E)
 Parameter Code(s): 0005, 0007
 ## `CALL` (1F)
