@@ -224,7 +224,7 @@ Parameter Code(s): 0015, 800A, 8019, 8005
 
 **Signature: `TOPIC_GET(short varIndex, [bool unknown], [19int unknown], [int unknown])`**
 
-**In Your Code: `TOPIC_GET(var topic, [bool unknown], [19int unknown], [int unknown])`**
+**In Your Code: `TOPIC_GET($topic, [bool unknown], [19int unknown], [int unknown])`**
 
 Gives the player the topic referenced by `varIndex`/`topic`. The function of the other parameters is unknown.
 
