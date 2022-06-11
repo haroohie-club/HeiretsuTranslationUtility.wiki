@@ -265,9 +265,9 @@ Parameter Code(s): 0012, 0012
 ## `CAM_SET` (3B)
 Parameter Code(s): 0005, 000D
 
-**Signature: `CAM_SET(int unknown, Character character)`**
+**Signature: `CAM_SET(int cameraHorizontal, Character character)`**
 
-Focuses the camera on a character specified by `character`.
+Focuses the camera on a character specified by `characterFocus` from the an angle & distance determined by `cameraHorizontal`. The exact mapping of integer to camera perspective is unknown at this time.
 
 ## `CAM_SET2` (3C)
 Parameter Code(s): 0005, 000D, 000D
