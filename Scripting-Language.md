@@ -6,7 +6,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 00 | 4 | `addr` | 32-bit integer address to another command in the script; line numbers are used when actually writing the script |
 | 01 | 2 | `short` (`string`) | Much like type 15 (varIndex), this is short that indexes into the script variables but is reserved only for dialogue lines (literal strings). |
 | 02 | Specified by first two bytes | `if` | A conditional statement, the exact structure of which is described below |
-| 03 | 12 | `TimeSpan` (`(int, int, int)`) | Time in hundredths of seconds. Internally, an initial control code followed by a standard control structure |
+| 03 | 12 | `time` (`(int, int, int)`) | Time in frames or seconds. Internally, an initial control code (0x200 for duration in frames & 0x201 for duration in seconds) followed by a standard control structure. In code, use `time_f` for frames and `time_s` for seconds |
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | `06int` | |
@@ -96,7 +96,7 @@ Parameter Code(s): 8019, 8006
 
 **Signature: `FREE([19int unknown], [06int unknown])`**
 
-Free presumably "frees" the state and returns the player to the LOOP state. The parameters are unknown and are never used in game.
+Seems to "free" the state and return the player to the LOOP state. The parameters are unknown and are never used in game.
 
 ## `EXIT` (05)
 Parameter Code(s): 
@@ -145,6 +145,11 @@ At one point, likely turned on script logging. However, this function is defunct
 
 ## `FI` (10)
 Parameter Code(s): 0003, 8019
+
+**Signature: `FI(time duration, 19int asynchronous)`**
+
+Plays a fade in effect. `duration` controls the the length of the fade, while `asynchronous` sets whether execution will wait for the fade to finish (`19lit 0`) or continue while it plays (`19lit 1`). The default is asynchronous.
+
 ## `FO` (11)
 Parameter Code(s): 0003, 8019
 ## `FADE` (12)
@@ -168,11 +173,9 @@ Parameter Code(s): 0005
 ## `WAIT` (1B)
 Parameter Code(s): 8003
 
-**Signature: `WAIT([time/frames int timeToWait])`**
+**Signature: `WAIT([time int timeToWait])`**
 
 Waits an amount of time before executing the next command. The only time it is used without parameters is during events, when it simply waits the duration of the event before executing the next command.
-
-One can specify that the wait be an amount of `time` (0x200) or `frames` (0x201), which is what the first integer in the structure determines.
 
 ## `TEXT` (1C)
 Parameter Code(s): 0001, 0004, 0003, 8006
