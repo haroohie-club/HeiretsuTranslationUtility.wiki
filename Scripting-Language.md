@@ -226,7 +226,10 @@ Parameter Code(s): 0015, 800A, 8019, 8005
 
 **In Your Code: `TOPIC_GET($topic, [bool asynchronous], [19int dontDisplayToast], [int messageIndex])`**
 
-Gives the player the topic referenced by `varIndex`/`topic`. By default, this pops a message saying the topic was received; to disable this, set `dontDisplayToast` to 1. By default, these toasts display synchronously (i.e., instruction execution halts for the duration they are displayed on the screen). To show them asynchronously and allow instructions to continue executing, set `asynchronous` to `TRUE`. Finally, the `messageIndex` parameter controls which message is displayed in the topic toast. There are nine options in all:
+* Gives the player the topic referenced by `varIndex`/`topic`.
+* By default, this pops a message saying the topic was received; to disable this, set `dontDisplayToast` to 1.
+* By default, these toasts display synchronously (i.e., instruction execution halts for the duration they are displayed on the screen). To show them asynchronously and allow instructions to continue executing, set `asynchronous` to `TRUE`.
+* The `messageIndex` parameter controls which message is displayed in the topic toast. There are nine options in all:
 
 | Index | Message | Translation |
 |-------|---------|-------------|
