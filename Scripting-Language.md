@@ -89,6 +89,11 @@ Parameter Code(s): 8006
 Parameter Code(s): 
 ## `END` (02)
 Parameter Code(s): 
+
+**Signature: `END()`**
+
+Immediately ends instruction execution for the current script block and moves player to the LOOP state.
+
 ## `LOOP_END` (03)
 Parameter Code(s): 
 ## `FREE` (04)
