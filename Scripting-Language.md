@@ -136,6 +136,11 @@ Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C`
 Parameter Code(s): 0001, 8005
 ## `PRINT` (0E)
 Parameter Code(s): 0001, 8005
+
+**Signature: `PRINT(string text, [int unknown])`**
+
+At one point, most likely printed text to the screen or debug log, but has been removed in the release version of the game.
+
 ## `LOG` (0F)
 Parameter Code(s): 000A
 
