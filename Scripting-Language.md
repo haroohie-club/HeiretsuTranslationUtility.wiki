@@ -110,6 +110,9 @@ Seems to "free" the state and return the player to the LOOP state. The parameter
 
 ## `EXIT` (05)
 Parameter Code(s): 
+
+Immediately ends instruction execution for the current script block and moves player to the LOOP state. Difference between this command and `END` must be researched further.
+
 ## `EV_MODE` (06)
 Parameter Code(s): 000A, 8019
 
