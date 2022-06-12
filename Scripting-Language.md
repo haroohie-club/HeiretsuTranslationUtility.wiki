@@ -241,6 +241,7 @@ Parameter Code(s): 0015, 800A, 8019, 8005
 | 5 | $TOPICを認識！ | |
 | 6 | $TOPICを発見！ | |
 | 7 | $TOPIC完了！ | |
+| 8 | $TOPICを迎えた！ | |
 
 ## `TOPIC_CHANGE` (2A)
 Parameter Code(s): 0015, 0015, 800A, 8019, 8005
