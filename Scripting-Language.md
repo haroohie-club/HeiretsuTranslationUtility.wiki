@@ -96,6 +96,11 @@ Immediately ends instruction execution for the current script block and moves pl
 
 ## `LOOP_END` (03)
 Parameter Code(s): 
+
+**Signature: `LOOP_END()`**
+
+Immediately ends instruction execution in the LOOP script block and restarts it.
+
 ## `FREE` (04)
 Parameter Code(s): 8019, 8006
 
