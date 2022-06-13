@@ -240,6 +240,9 @@ Parameter Code(s): 0001, 801D, 8019, 8015
 Parameter Code(s): 
 ## `TOPIC` (28)
 Parameter Code(s): 0015, 800A, 8019, 8005
+
+`TOPIC` is an alias for [`TOPIC_GET`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language#topic_get-29).
+
 ## `TOPIC_GET` (29)
 Parameter Code(s): 0015, 800A, 8019, 8005
 
