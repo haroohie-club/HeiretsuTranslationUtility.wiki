@@ -15,7 +15,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
-| 0C | 8 | `Color` | 32-bit ARGB color |
+| 0C | 8 | `int Color` | 32-bit ARGB color |
 | 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
