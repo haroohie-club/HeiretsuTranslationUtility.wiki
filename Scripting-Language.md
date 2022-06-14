@@ -239,7 +239,7 @@ Likely stands for "Fade Transition Effect Start."
 ## `FT_EFCT_END` (14)
 Parameter Code(s): 
 
-**Signature: `FT_EFCT_END()`
+**Signature: `FT_EFCT_END()`**
 
 Ends `FT_EFCT` mode.
 
