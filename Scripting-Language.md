@@ -10,7 +10,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | `enum Transition` | Specifies a particular type of camera transition; full list found in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13) |
-| 07 | 16 | Unknown | |
+| 07 | 16 | `addrIndexed` | A 32-bit integer address to another command in the script (line numbers are used when actually writing the script). This is then followed by a 32-bit integer representing a boolean, followed by a standard 8-byte command structure integer. The exact function of this is described in the [`VJUMP`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#vjump-1e) command. |
 | 08 | 8 | `08int` | |
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
