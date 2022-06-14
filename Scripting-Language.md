@@ -9,7 +9,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 03 | 12 | `time` (`(int, int, int)`) | Time in frames or seconds. Internally, an initial control code (0x200 for duration in frames & 0x201 for duration in seconds) followed by a standard control structure. In code, use `time_f` for frames and `time_s` for seconds |
 | 04 | 16 | Unknown | |
 | 05 | 8 | `int` | Standard control structure |
-| 06 | 8 | `06int` | |
+| 06 | 8 | `enum Transition` | Specifies a particular type of camera transition; full list found in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13) |
 | 07 | 16 | Unknown | |
 | 08 | 8 | `08int` | |
 | 09 | 8 | Unknown | |
