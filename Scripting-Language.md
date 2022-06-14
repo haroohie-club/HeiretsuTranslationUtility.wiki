@@ -126,6 +126,8 @@ WAIT()
 EV_MODE(FALSE)
 ```
 
+In "event mode," the screen is letterboxed and dialogue name markers are not shown. The pause menu is also disabled.
+
 The optional parameter's function is currently unknown. It is only seen in the form `EV_MODE(FALSE, 2)`.
 
 ## `SITU_SET_ST` (07)
