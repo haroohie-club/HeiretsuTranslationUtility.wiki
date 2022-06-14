@@ -146,8 +146,18 @@ Ends "situation mode."
 
 ## `DISP_RST` (09)
 Parameter Code(s): 8019
+
+**Signature: `DISP_RST([19int unknown])`**
+
+Function unknown.
+
 ## `SAVE` (0A)
 Parameter Code(s): 
+
+**Signature: `SAVE()`**
+
+Displays a prompt to save the game.
+
 ## `LOOP_ADV` (0B)
 Parameter Code(s): 8019
 ## `SCENE_SET` (0C)
