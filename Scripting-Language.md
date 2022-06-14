@@ -133,7 +133,7 @@ The optional parameter's function is currently unknown. It is only seen in the f
 ## `SITU_SET_ST` (07)
 Parameter Code(s): 8006
 
-**Signature: `SITU_SET_ST(06int fadeToBlack)`**
+**Signature: `SITU_SET_ST([06int fadeToBlack])`**
 
 Starts "situation mode." Certain commands may only be used when between `SITU_SET_ST` and `SITU_SET_END`. Setting `fadeToBlack` to 500 (0x1F4) will cause a fade to black to occur and then be lifted at `SITU_SET_END`.
 
