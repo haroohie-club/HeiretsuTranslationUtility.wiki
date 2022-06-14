@@ -133,7 +133,7 @@ The optional parameter's function is currently unknown. It is only seen in the f
 ## `SITU_SET_ST` (07)
 Parameter Code(s): 8006
 
-**Signature: `SITU_SET_ST([06int transition])`**
+**Signature: `SITU_SET_ST([Transition transition])`**
 
 Starts "situation mode." Certain commands may only be used when between `SITU_SET_ST` and `SITU_SET_END`. Setting `transition` to 500 (0x1F4) will cause a fade to black to occur during camera transitions, and setting it to other values functions as in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13).
 
@@ -212,7 +212,7 @@ Plays a fade effect to a specified `color` that takes a specified `duration`. To
 ## `FT_EFCT_ST` (13)
 Parameter Code(s): 8006
 
-**Signature: `FT_EFCT_ST([06int transition])`**
+**Signature: `FT_EFCT_ST([Transition transition])`**
 
 Establishes the transition to be used by `CAM_SET`. Defaults to a hard cut, but there are 15 different varieties that can be specified with `transition`.
 
@@ -248,7 +248,7 @@ Parameter Code(s):
 
 **Signature: `OL()`**
 
-Equivalent to `FT_EFCT_ST(06lit 1)`. Likely stands for "overlap."
+Equivalent to [`FT_EFCT_ST(06lit 1)`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13). Likely stands for "overlap."
 
 ## `OL_END` (16)
 Parameter Code(s): 
@@ -259,8 +259,18 @@ Equivalent to `FT_EFCT_END()`.
 
 ## `WIPE` (17)
 Parameter Code(s): 8006
+
+**Signature: `WIPE([Transition transition])`**
+
+Equivalent to [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13).
+
 ## `WIPE_END` (18)
 Parameter Code(s): 
+
+**Signature: `WIPE_END()`**
+
+Equivalent to `FT_EFCT_END`.
+
 ## `BLUR` (19)
 Parameter Code(s): 0005
 ## `FLEN` (1A)
