@@ -219,7 +219,7 @@ Establishes the transition to be used by `CAM_SET`. Defaults to a hard cut, but 
 | Index | Transition |
 |:-----:|------------|
 | 0 | Hard cut |
-| 1 | Cross-fade |
+| 1 | Cross dissolve |
 | 2 | Push right |
 | 3 | Push left |
 | 4 | Push up |
@@ -234,6 +234,8 @@ Establishes the transition to be used by `CAM_SET`. Defaults to a hard cut, but 
 | 13 | Show chosen settings background (red) |
 | 14 | Show chosen settings background (black ) |
 
+Likely stands for "Fade Transition Effect Start."
+
 ## `FT_EFCT_END` (14)
 Parameter Code(s): 
 
@@ -243,8 +245,18 @@ Ends `FT_EFCT` mode.
 
 ## `OL` (15)
 Parameter Code(s): 
+
+**Signature: `OL()`**
+
+Equivalent to `FT_EFCT_ST(06lit 1)`. Likely stands for "overlap."
+
 ## `OL_END` (16)
 Parameter Code(s): 
+
+**Signature: `OL_END()`**
+
+Equivalent to `FT_EFCT_END()`.
+
 ## `WIPE` (17)
 Parameter Code(s): 8006
 ## `WIPE_END` (18)
