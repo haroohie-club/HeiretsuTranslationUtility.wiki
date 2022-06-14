@@ -211,8 +211,36 @@ Plays a fade effect to a specified `color` that takes a specified `duration`. To
 
 ## `FT_EFCT_ST` (13)
 Parameter Code(s): 8006
+
+**Signature: `FT_EFCT_ST([06int transition])`**
+
+Establishes the transition to be used by `CAM_SET`. Defaults to a hard cut, but there are 15 different varieties that can be specified with `transition`.
+
+| Index | Transition |
+|:-----:|------------|
+| 0 | Hard cut |
+| 1 | Cross-fade |
+| 2 | Push right |
+| 3 | Push left |
+| 4 | Push up |
+| 5 | Push down |
+| 6 | Wipe right |
+| 7 | Wipe left |
+| 8 | Wipe up |
+| 9 | Wipe down |
+| 10 | Horizontal blinds |
+| 11 | Vertical blinds |
+| 12 | Center out |
+| 13 | Show chosen settings background (red) |
+| 14 | Show chosen settings background (black ) |
+
 ## `FT_EFCT_END` (14)
 Parameter Code(s): 
+
+**Signature: `FT_EFCT_END()`
+
+Ends `FT_EFCT` mode.
+
 ## `OL` (15)
 Parameter Code(s): 
 ## `OL_END` (16)
