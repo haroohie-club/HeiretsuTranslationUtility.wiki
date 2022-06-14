@@ -306,12 +306,28 @@ Parameter Code(s): 0000, 8002
 
 **Signature: `JUMP(addr address, [if conditional])`**
 
-**In Your Code: `JUMP(line_number, [if conditional])`**
+**In Your Code: `JUMP(lineNumber, [if conditional])`**
 
 Jumps to a specified instruction address, or in its more human-readable state, to a particular line of code. The `conditional` parameter makes it so it jumps only if a particular condition is met.
 
 ## `VJUMP` (1E)
 Parameter Code(s): 0005, 0007
+
+**Signature: `VJUMP(int index, (addr address, useAlways, int addressIndex))`**
+
+**In Your Code: `VJUMP(int index, (lineNumber, useAlways, int addressIndex))`**
+
+`VJUMP` essentially allows for more complicated switch/if-else statements. Despite having only one indexed addressed parameter listed in the parameter codes, multiple are accepted. Provided an `index` (which should always be a variable or memory address), this command goes through each indexed address in order and selects the first one whose `addressIndex` matches `index` or who has `useAlways` set to true. It then jumps to that address. If no suitable candidate is found, no jump occurs.
+
+`VJUMP` is most commonly used with [`CMNT`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#cmnt-2e), [`SELECT`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#select-2f), [`CMNT2`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#cmnt2-30), or [`SELECT2`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#cmnt2-30) parameters. Invocations tend to look like:
+
+```
+SELECT2("甲板にしよう", "レストランにしよう", "プールにしよう")
+VJUMP(memm 4098, (523, FALSE, lit 0), (526, FALSE, lit 1), (543, FALSE, lit 2))
+```
+
+Where `memm 4098` seems to correspond to the result of the `SELECT` and each of the jump addresses corresponds to a choice.
+
 ## `CALL` (1F)
 Parameter Code(s): 0000, 8002
 ## `TASK` (20)
