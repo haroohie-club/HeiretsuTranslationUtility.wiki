@@ -15,7 +15,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | Unknown | |
-| 0C | 8 | Unknown | |
+| 0C | 8 | `Color` | 32-bit ARGB color |
 | 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
@@ -204,6 +204,11 @@ Plays a fade out effect. `duration` controls the the length of the fade, while `
 
 ## `FADE` (12)
 Parameter Code(s): 0003, 000C, 8019
+
+**Signature: FADE(time duration, color color, [19int asynchronous])`**
+
+Plays a fade effect to a specified `color` that takes a specified `duration`. To return the screen to normal, have the final fade effect be to a fully transparent color (e.g. `color lit 00000000`). This effect defaults to being asynchronous; set `asynchronous` to `19lit 0` to make it play synchronously.
+
 ## `FT_EFCT_ST` (13)
 Parameter Code(s): 8006
 ## `FT_EFCT_END` (14)
