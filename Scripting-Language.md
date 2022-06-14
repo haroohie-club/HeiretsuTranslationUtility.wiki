@@ -273,8 +273,18 @@ Equivalent to `FT_EFCT_END`.
 
 ## `BLUR` (19)
 Parameter Code(s): 0005
+
+**Signature: `BLUR(int unknown)`**
+
+As best I can tell, has no effect.
+
 ## `FLEN` (1A)
 Parameter Code(s): 0005
+
+**Signature: `FLEN(int unknown)`**
+
+As best I can tell, has no effect.
+
 ## `WAIT` (1B)
 Parameter Code(s): 8003
 
@@ -284,6 +294,13 @@ Waits an amount of time before executing the next command. The only time it is u
 
 ## `TEXT` (1C)
 Parameter Code(s): 0001, 0004, 0003, 8006
+
+**Signature: `TEXT(string text, Vector2 position, time duration, [Transition unknown])`**
+
+Displays a string `text` on the screen at position `position` for `duration`. Parameter `unknown` seems to have no effect.
+
+(N.B. The disassembly of this function is difficult to understand as it only calls `GetParam` for the duration and nothing else. Strange.)
+
 ## `JUMP` (1D)
 Parameter Code(s): 0000, 8002
 
