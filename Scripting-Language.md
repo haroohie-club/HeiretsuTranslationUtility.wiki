@@ -169,6 +169,11 @@ Sets two byte scene flags (`0x801F2C0B` is set the second value and `0x801F2C0C`
 
 ## `CON` (0D)
 Parameter Code(s): 0001, 8005
+
+**Signature: `CON(string text, [int unknown])`**
+
+Function unknown. Removed in the release version of the game.
+
 ## `PRINT` (0E)
 Parameter Code(s): 0001, 8005
 
