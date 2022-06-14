@@ -319,8 +319,7 @@ Parameter Code(s): 0015, 8002
 ## `SET` (21)
 Parameter Code(s): 0005, 0005
 
-**Signatures:**
-* **`SET(int varToSet, int value)`**
+**Signature: `SET(int varToSet, int value)`**
 
 
 Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
