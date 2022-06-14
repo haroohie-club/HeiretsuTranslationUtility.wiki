@@ -191,12 +191,17 @@ At one point, likely turned on script logging. However, this function is defunct
 ## `FI` (10)
 Parameter Code(s): 0003, 8019
 
-**Signature: `FI(time duration, 19int asynchronous)`**
+**Signature: `FI(time duration, [19int asynchronous])`**
 
 Plays a fade in effect. `duration` controls the the length of the fade, while `asynchronous` sets whether execution will wait for the fade to finish (`19lit 0`) or continue while it plays (`19lit 1`). The default is asynchronous.
 
 ## `FO` (11)
 Parameter Code(s): 0003, 8019
+
+**Signature: `FO(time duration, [19int asynchronous])`**
+
+Plays a fade out effect. `duration` controls the the length of the fade, while `asynchronous` sets whether execution will wait for the fade to finish (`19lit 0`) or continue while it plays (`19lit 1`). The default is asynchronous.
+
 ## `FADE` (12)
 Parameter Code(s): 0003, 000C, 8019
 ## `FT_EFCT_ST` (13)
