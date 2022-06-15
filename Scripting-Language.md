@@ -339,11 +339,15 @@ Parameter Code(s): 0000, 8002
 
 ## `TASK` (20)
 Parameter Code(s): 0015, 8002
+
+**Signature: `TASK($scriptBlock, [if conditional])`**
+
+Executes an entire `scriptBlock` asynchronously, optionally with a `conditional`.
+
 ## `SET` (21)
 Parameter Code(s): 0005, 0005
 
 **Signature: `SET(int varToSet, int value)`**
-
 
 Straightforwardly, sets a variable or area in memory to a particular value. While the second parameter is a standard control structure, the first has a unique method for lookup:
 
@@ -354,8 +358,18 @@ Straightforwardly, sets a variable or area in memory to a particular value. Whil
 
 ## `ADD` (22)
 Parameter Code(s): 0005, 0005
+
+**Signature: `ADD(int varToIncrement, int value)`**
+
+Same as [`SET`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#set-21) but increments `varToIncrement` rather than sets it.
+
 ## `SUB` (23)
 Parameter Code(s): 0005, 0005
+
+**Signature: `SUB(int varToDecrement, int value)`**
+
+Same as [`SET`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#set-21) but decrements `varToDecrement` rather than sets it.
+
 ## `MW` (24)
 Parameter Code(s): 000A
 ## `TW` (25)
