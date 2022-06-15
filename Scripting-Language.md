@@ -331,9 +331,9 @@ Where `memm 4098` seems to correspond to the result of the `SELECT` and each of 
 ## `CALL` (1F)
 Parameter Code(s): 0000, 8002
 
-**Signature: `JUMP(addr address, [if conditional])`**
+**Signature: `CALL(addr address, [if conditional])`**
 
-**In Your Code: `JUMP(lineNumber, [if conditional])`**
+**In Your Code: `CALL(lineNumber, [if conditional])`**
 
 `CALL` functions very similarly to [`JUMP`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#jump-1d) with one twist: `CALL` preserves its location on the stack. When `CALL`ing into a different command block than the one you're currently in, instruction execution will return to the line directly after the `CALL` invocation after that `CALL`ed command block has completed.
 
