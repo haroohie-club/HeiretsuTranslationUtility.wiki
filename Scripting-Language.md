@@ -32,7 +32,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 1A | 8 | Unknown | |
 | 1B | 8 | Unknown | |
 | 1C | 2 | Unknown | |
-| 1D | Specified by first four bytes | Unknown | |
+| 1D | Specified by first four bytes | `LIPSYNC` | An array of lip sync data. |
 | 29 | 8 | Unknown | |
 | 2A | 8 | Unknown | |
 
@@ -45,7 +45,7 @@ Parameters frequently have their values determined by a standard control structu
 | 0x303 (3) | Mapped memory | Several possible memory locations based on `value` provided |
 | 0x304 (4) | Variable | The value of a variable which the `value` parameter indexes in the script variables |
 
-## Entities
+## Entities/Characters
 
 Additionally, many commands have the option to specify the entity they're performing the action on. This is denoted in the signatures as `COMMAND<ENTITY>`. Typically, the entities are type `Character` enums.
 
@@ -79,6 +79,21 @@ Defines how the condition should be combined with the next condition.
 | 0x80 | `condition1 && condition2` |
 | 0x81 | `condition1 \|\| condition2` |
 | 0x82 | `condition1` |
+
+## Lip Sync Data
+Lip sync data is contained in a byte array composed of two-byte lip sync components. Each component is structured with an initial byte describing mouth shape and a second byte describing the number of frames to hold that mouth shape. The mount shape bytes are as follows:
+
+| Byte | Code | Mouth Shape |
+| 01 | s | Closed mouth |
+| 02 | a | Mouth pronouncing the Japanese vowel "a" (あ) |
+| 03 | i | Mouth pronouncing the Japanese vowel "i" (い) |
+| 04 | u | Mouth pronouncing the Japanese vowel "u" (う) |
+| 05 | e | Mouth pronouncing the Japanese vowel "e" (え) |
+| 06 | o | Mouth pronouncing the Japanese vowel "o" (お) |
+| 07 | n | Closed mouth (unused in actual game) |
+| F0 | N | Closed mouth (unused in actual game) |
+
+Using this code, lip sync data can be interpreted as a string such as `o2e4o3e11u3s3o7u3s4i3u4s3o3s7a6s5i3a3s3i4e9s1`. These strings are seen as vestigial script objects throughout the game's scripts.
 
 # Commands
 Commands and their formal parameters are specified in `SCRCOMMANDS` (the second file in `scr.bin`). Parameters are prefixed with either `00` (required) or `80` (optional).
@@ -380,9 +395,9 @@ This command sets a memory value, but it is unknown what effect that has on the 
 ## `TW` (25)
 Parameter Code(s): 0001, 801D, 8019, 8015
 
-**Signature: `TW(string dialogue, lip[] lipSyncData, 19int unknown, $voiceFileIndex)`**
+**Signature: `TW<CHARACTER>(string dialogue, lip[] lipSyncData, 19int namePlate, $voiceFile)`**
 
-**T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command.
+**T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command. Will play a `voiceFile` and animate `CHARACTER` with `lipSyncData`. If `namePlate` is set to 0 (default is 1), the character's name plate will not be displayed.
 
 ## `TNW` (26)
 Parameter Code(s): 0001, 801D, 8019, 8015
