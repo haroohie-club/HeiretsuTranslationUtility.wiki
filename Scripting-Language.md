@@ -397,7 +397,7 @@ Parameter Code(s): 0001, 801D, 8019, 8015
 
 **Signature: `TW<CHARACTER>(string dialogue, lip[] lipSyncData, 19int namePlate, $voiceFile)`**
 
-**T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command. Will play a `voiceFile` and animate `CHARACTER` with `lipSyncData`. If `namePlate` is set to 0 (default is 1), the character's name plate will not be displayed.
+**T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command. When a `CHARACTER` is provided, that character's name plate will be displayed above the dialogue line and be animated with provided `lipSyncData`. If no `CHARACTER` is provided, the line will be treated as Kyon's monologue. Will also play a provided `voiceFile`. If `namePlate` is set to 0 (default is 1), the character's name plate will not be displayed.
 
 ## `TNW` (26)
 Parameter Code(s): 0001, 801D, 8019, 8015
