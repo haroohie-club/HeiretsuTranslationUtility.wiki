@@ -372,8 +372,18 @@ Same as [`SET`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki
 
 ## `MW` (24)
 Parameter Code(s): 000A
+
+**Signature: `MW(bool unknown)`**
+
+This command sets a memory value, but it is unknown what effect that has on the game.
+
 ## `TW` (25)
 Parameter Code(s): 0001, 801D, 8019, 8015
+
+**Signature: `TW(string dialogue, lip[] lipSyncData, 19int unknown, $voiceFileIndex)`**
+
+**T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command.
+
 ## `TNW` (26)
 Parameter Code(s): 0001, 801D, 8019, 8015
 ## `TDEL` (27)
