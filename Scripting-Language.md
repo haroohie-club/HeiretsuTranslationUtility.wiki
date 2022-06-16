@@ -408,6 +408,11 @@ Parameter Code(s): 0001, 801D, 8019, 8015
 
 ## `TDEL` (27)
 Parameter Code(s): 
+
+**Signature: `TDEL()` or `TDEL<ENTITY>()`**
+
+Unknown function at this time.
+
 ## `TOPIC` (28)
 Parameter Code(s): 0015, 800A, 8019, 8005
 
