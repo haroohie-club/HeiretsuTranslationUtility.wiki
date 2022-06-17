@@ -480,8 +480,18 @@ Grays out `topic` in the topics menu and prevents the player from using it. By d
 
 ## `TOPIC_USING` (2C)
 Parameter Code(s): 0015
+
+**Signature: `TOPIC_USING($topic)`**
+
+Sets `topic` as the topic currently being used and prompts the player that this has happened.
+
 ## `TOPIC_USE` (2D)
 Parameter Code(s): 0015
+
+**Signature: `TOPIC_USE($topic)`**
+
+Unknown what this does; it is never used in the game.
+
 ## `CMNT` (2E)
 Parameter Code(s): 0001, 8015, 0001, 8001, 8001, 801D
 ## `SELECT` (2F)
