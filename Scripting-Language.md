@@ -607,6 +607,11 @@ The full array of `bgmIndex` options is defined in (FFFF/0,54)/dat-0002 but is l
 
 ## `BGM_STOP` (37)
 Parameter Code(s): 8003
+
+**Signature: `BGM_STOP([time fadeOut])`**
+
+Stops the currently playing background music. By default, stops it immediately; specify `fadeOut` for a fade out time.
+
 ## `SE` (38)
 Parameter Code(s): 0005, 800B, 8003
 ## `SE_STOP` (39)
