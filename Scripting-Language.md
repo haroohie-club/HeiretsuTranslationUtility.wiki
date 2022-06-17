@@ -576,6 +576,7 @@ Plays background music denoted by `bgmIndex`. Optionally, a `volume` can be spec
 The full array of `bgmIndex` options is defined in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
 
 | Index | Track ID | Track Name |
+|-------|----------|------------|
 | 0 | BGM_NULL | N/A |
 | 1 | BGM_THEME | N/A |
 | 2 | BGM_RETRY | N/A |
