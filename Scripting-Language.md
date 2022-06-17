@@ -395,14 +395,14 @@ This command sets a memory value, but it is unknown what effect that has on the 
 ## `TW` (25)
 Parameter Code(s): 0001, 801D, 8019, 8015
 
-**Signature: `TW<CHARACTER>(string dialogue, lip[] lipSyncData, 19int namePlate, $voiceFile)`**
+**Signature: `TW<CHARACTER>(string dialogue, [lip[] lipSyncData], [19int namePlate], [$voiceFile])`**
 
 **T**alk **W**ait, i.e., display `dialogue` and then wait for a button press before advancing to the next command. When a `CHARACTER` is provided, that character's name plate will be displayed above the dialogue line and be animated with provided `lipSyncData`. If no `CHARACTER` is provided, the line will be treated as Kyon's monologue. Will also play a provided `voiceFile`. If `namePlate` is set to 0 (default is 1), the character's name plate will not be displayed.
 
 ## `TNW` (26)
 Parameter Code(s): 0001, 801D, 8019, 8015
 
-**Signature: `TNW<CHARACTER>(string dialogue, lip[] lipSyncData, 19int namePlate, $voiceFile)`**
+**Signature: `TNW<CHARACTER>(string dialogue, [lip[] lipSyncData], [19int namePlate], [$voiceFile])`**
 
 **T**alk **N**o **W**ait, i.e., exactly like [TW](#tw-25) except that it proceeds to the next command as soon as the text has finished rendering on the screen. Note that this means it will cut off voice files and lip sync animations as well.
 
@@ -467,7 +467,7 @@ Two toasts are displayed when this command is run (and `dontDisplayToast` is not
 ## `TOPIC_VANISH` (2B)
 Parameter Code(s): 0015, 8005, 8019
 
-**Signature: `TOPIC_VANISH($topic, int messageIndex, 19int dontDisplayToast)`**
+**Signature: `TOPIC_VANISH($topic, [int messageIndex], [19int dontDisplayToast])`**
 
 Grays out `topic` in the topics menu and prevents the player from using it. By default, displays a toast explaining this; set `dontDisplayToast` to 1 to suppress it. `messageIndex` determines what message is displayed; the possible values are as follows:
 
@@ -494,12 +494,32 @@ Unknown what this does; it is never used in the game.
 
 ## `CMNT` (2E)
 Parameter Code(s): 0001, 8015, 0001, 8001, 8001, 801D
+
+**Signature: `CMNT<CHARACTER>(string dialogue, [$voiceFile], string firstChoice, [string secondChoice], [string thirdChoice], [lip[] lipSyncData])`**
+
+A combination of [`TW`](#tw-25) and [`CMNT2`](#cmnt2-30).
+
 ## `SELECT` (2F)
 Parameter Code(s): 0001, 8015, 0001, 8001, 8001, 801D
+
+**Signature: `SELECT<CHARACTER>(string dialogue, [$voiceFile], string firstChoice, [string secondChoice], [string thirdChoice], [lip[] lipSyncData])`**
+
+A combination of [`TW`](#tw-25) and [`SELECT2`](#cmnt2-30).
+
 ## `CMNT2` (30)
 Parameter Code(s): 0001, 8001, 8001
+
+**Signature: `CMNT2(string firstChoice, [string secondChoice], [string thirdChoice])`**
+
+Provides the player with a set of choices (`firstChoice`, `secondChoice`, and `thirdChoice`, presented in order from top to bottom), as well as a fourth option which is to press B and back out of the conversation entirely. If any of the choices are selected (and not the back out option), the result will be stored in `memm 4098`. This value can then be used to perform a [`VJUMP`](#vjump-1e).
+
 ## `SELECT2` (31)
 Parameter Code(s): 0001, 8001, 8001
+
+**Signature: `SELECT2(string firstChoice, [string secondChoice], [string thirdChoice])`**
+
+Identical to [`CMNT2`](#cmnt2-30) except no "press B to back out" option is provided. It's likely for this reason that the `CMNT` commands are absent in the actual game.
+
 ## `DLG` (32)
 Parameter Code(s): 0005
 ## `NAME_CHG` (33)
