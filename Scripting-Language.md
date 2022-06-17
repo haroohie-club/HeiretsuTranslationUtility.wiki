@@ -522,6 +522,29 @@ Identical to [`CMNT2`](#cmnt2-30) except no "press B to back out" option is prov
 
 ## `DLG` (32)
 Parameter Code(s): 0005
+
+**Signature: `DLG(int index)`**
+
+Displays one of the built in dialogs, specified by `index`. These are defined in mcb (FFFF/0,54)/dat-0002. The list of possible dialogs are as follows:
+
+| Index | Dialogue | Options |
+|-------|----------|---------|
+| 01 | 設定を以下に変更します | はい, いいえ |
+| 02 | 初期状態に戻しますか？ | はい, いいえ |
+| 03 | タイトルへ戻りますか？ | はい, いいえ |
+| 04 | 部室を出ますか？ | はい, いいえ |
+| 05 | ピリオドを終了しますか？ | はい, いいえ |
+| 06 | ループ開始点に戻りますか？ | はい, いいえ |
+| 07 | スキップしますか？ | はい, いいえ |
+| 08 | 終了しますか？ | はい, いいえ |
+| 09 | この章の開始部にジャンプしますか？ | はい, いいえ |
+| 09 | はじめからゲームを開始します | はい, いいえ |
+| 10 | ダイアログテスト５ | 了解 |
+| 11 | ダイアログテスト６ | 了解 |
+| 12 | ダイアログテスト７ | 了解 |
+
+The dialog result is stored in `memm 4097`.
+
 ## `NAME_CHG` (33)
 Parameter Code(s): 000D, 0005
 ## `UI` (34)
