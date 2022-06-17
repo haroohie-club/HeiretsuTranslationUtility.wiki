@@ -404,7 +404,7 @@ Parameter Code(s): 0001, 801D, 8019, 8015
 
 **Signature: `TNW<CHARACTER>(string dialogue, [lip[] lipSyncData], [19int namePlate], [$voiceFile])`**
 
-**T**alk **N**o **W**ait, i.e., exactly like [TW](#tw-25) except that it proceeds to the next command as soon as the text has finished rendering on the screen. Note that this means it will cut off voice files and lip sync animations as well.
+**T**alk **N**o **W**ait, i.e., exactly like [`TW`](#tw-25) except that it proceeds to the next command as soon as the text has finished rendering on the screen. Note that this means it will cut off voice files and lip sync animations as well.
 
 ## `TDEL` (27)
 Parameter Code(s): 
