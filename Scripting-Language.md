@@ -569,11 +569,11 @@ Enables (`TRUE`) or disables (`FALSE`) the game clock. When `TRUE`, the game clo
 ## `BGM` (36)
 Parameter Code(s): 0005, 800B, 8003, 8003
 
-**Invocation: `BGM(int bgmIndex, [Volume int volume], [time crossFade], [time wait])`**
+**Invocation: `BGM(int bgmIndex, [Volume volume], [time crossFade], [time wait])`**
 
 Plays background music denoted by `bgmIndex`. Optionally, a `volume` can be specified (min 0, max 100). Additionally, a `wait` time can be specified before the sound begins (note that this wait occurs synchronously). Finally, if music is already playing, specifying a `crossFade` time will determine how long the currently playing song will fade out while the specified song fades in.
 
-The full array of `bgmIndex` options is defined in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
+The full array of `bgmIndex` options is listed in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
 
 | Index | Track ID | Track Name |
 |-------|----------|------------|
@@ -615,8 +615,20 @@ Stops the currently playing background music. By default, stops it immediately; 
 
 ## `SE` (38)
 Parameter Code(s): 0005, 800B, 8003
+
+**Signature: `SE(int seIndex, [Volume volume], [time wait])
+
+Plays the sound effect indexed to `seIndex`. Optionally, the sound can be played at a specified `volume` or delayed synchronously by a specified `wait` time.
+
+The full list of sound effects can be found in (FFFF/0,54)/dat-0002.
+
 ## `SE_STOP` (39)
 Parameter Code(s): 0005
+
+**Signature: `SE_STOP(int seIndex)`**
+
+Stops a currently playing sound effect specified by `seIndex`.
+
 ## `CAM_ZOOM` (3A)
 Parameter Code(s): 0012, 0012
 ## `CAM_SET` (3B)
