@@ -469,7 +469,7 @@ Parameter Code(s): 0015, 8005, 8019
 
 **Signature: `TOPIC_VANISH($topic, int messageIndex, 19int dontDisplayToast)`**
 
-Takes `topic` away from the player. By default, displays a toast explaining this; set `dontDisplayToast` to 1 to suppress it. `messageIndex` determines what message is displayed; the possible values are as follows:
+Grays out `topic` in the topics menu and prevents the player from using it. By default, displays a toast explaining this; set `dontDisplayToast` to 1 to suppress it. `messageIndex` determines what message is displayed; the possible values are as follows:
 
 | Index | Message | Translation |
 |-------|---------|-------------|
