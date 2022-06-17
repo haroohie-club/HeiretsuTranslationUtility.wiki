@@ -554,6 +554,11 @@ Apparently some characters have multiple names. This allows for swapping between
 
 ## `UI` (34)
 Parameter Code(s): 0005, 000A
+
+**Signature: `UI(int elementIndex, bool enabled)`**
+
+Enables (`enabled`: `TRUE`) or disables (`enabled`: `FALSE`) the UI element at `elementIndex`. This is mostly used in the clubroom, though there are a few other places where index 0 (the game clock) is enabled/disabled.
+
 ## `UI_DATEPLACE` (35)
 Parameter Code(s): 000A
 ## `BGM` (36)
