@@ -466,6 +466,18 @@ Two toasts are displayed when this command is run (and `dontDisplayToast` is not
 
 ## `TOPIC_VANISH` (2B)
 Parameter Code(s): 0015, 8005, 8019
+
+**Signature: `TOPIC_VANISH($topic, int messageIndex, 19int dontDisplayToast)`**
+
+Takes `topic` away from the player. By default, displays a toast explaining this; set `dontDisplayToast` to 1 to suppress it. `messageIndex` determines what message is displayed; the possible values are as follows:
+
+| Index | Message | Translation |
+|-------|---------|-------------|
+| 0 | $TOPICが消失| |
+| 1 | $TOPICを思い出す | |
+| 2 | $TOPICを見せる | |
+| 3 | $TOPICのはずでは…… |
+
 ## `TOPIC_USING` (2C)
 Parameter Code(s): 0015
 ## `TOPIC_USE` (2D)
