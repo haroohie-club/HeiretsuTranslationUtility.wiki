@@ -547,6 +547,11 @@ The dialog result is stored in `memm 4097`.
 
 ## `NAME_CHG` (33)
 Parameter Code(s): 000D, 0005
+
+**Signature: `NAME_CHG(Character character, int nameIndex)`**
+
+Apparently some characters have multiple names. This allows for swapping between them.
+
 ## `UI` (34)
 Parameter Code(s): 0005, 000A
 ## `UI_DATEPLACE` (35)
