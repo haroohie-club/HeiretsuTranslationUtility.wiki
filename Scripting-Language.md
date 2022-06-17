@@ -568,6 +568,41 @@ Enables (`TRUE`) or disables (`FALSE`) the game clock. When `TRUE`, the game clo
 
 ## `BGM` (36)
 Parameter Code(s): 0005, 800B, 8003, 8003
+
+**Invocation: `BGM(int bgmIndex)`**
+
+Plays background music denoted by `bgmIndex`. The full array of these is defined in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
+
+| Index | Track ID | Track Name |
+| 0 | BGM_NULL | N/A |
+| 1 | BGM_THEME | N/A |
+| 2 | BGM_RETRY | N/A |
+| 3 | BGM_CRUISE | 船は走る |
+| 4 | BGM_SUMMER | 真夏のバカンス |
+| 5 | BGM_NIGHT | 夜の波音 |
+| 6 | BGM_USUAL | いつもの歩調 |
+| 7 | BGM_PEACE | いまここにある平和 |
+| 8 | BGM_RELAX | マックスリラックス |
+| 9 | BGM_JOY | 今日も最高！|
+| 10 | BGM_SOS | ＳＯＳ団的日常 |
+| 11 | BGM_DAYS | 超直線的行動力 |
+| 12 | BGM_LETS | 徒労は絶えない |
+| 13 | BGM_AGGRESS | 強引の代名詞 |
+| 14 | BGM_SILENT | ホントのところ |
+| 15 | BGM_FOOL | かくして俺は馬鹿を見る |
+| 16 | BGM_TENSE | 緊迫 |
+| 17 | BGM_MISTERY | ミステリーのはじまり |
+| 18 | BGM_AMUSE | 違和感 | 
+| 19 | BGM_TRAGEDY | 彼女の受難 |
+| 20 | BGM_DELUSION | ホワイトデイドリーム |
+| 21 | BGM_OUTER | 情報解析 |
+| 22 | BGM_TPDD | 長門の力 |
+| 23 | BGM_ESPER | 良い子は寝る時間 |
+| 24 | BGM_AN1 | 正体 |
+| 25 | JIN_IR001 | ひとまずインタラプト |
+| 26 | JIN_IR002 | じっくりインタラプト |
+| 27 | JIN_IR003 | あわててインタラプト |
+
 ## `BGM_STOP` (37)
 Parameter Code(s): 8003
 ## `SE` (38)
