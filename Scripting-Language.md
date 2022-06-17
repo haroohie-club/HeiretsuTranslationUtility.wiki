@@ -561,6 +561,11 @@ Enables (`enabled`: `TRUE`) or disables (`enabled`: `FALSE`) the UI element at `
 
 ## `UI_DATEPLACE` (35)
 Parameter Code(s): 000A
+
+**Signature: `UI_DATEPLACE(bool enabled)`**
+
+Enables (`TRUE`) or disables (`FALSE`) the game clock. When `TRUE`, the game clock animates its entrance (even if it was already present).
+
 ## `BGM` (36)
 Parameter Code(s): 0005, 800B, 8003, 8003
 ## `BGM_STOP` (37)
