@@ -444,6 +444,26 @@ Parameter Code(s): 0015, 800A, 8019, 8005
 
 ## `TOPIC_CHANGE` (2A)
 Parameter Code(s): 0015, 0015, 800A, 8019, 8005
+
+**Signature: `TOPIC_CHANGE($newTopic, $originalTopic, [bool asynchronous], [19int dontDisplayToast], [int messageIndex]`**
+
+This command changes `originalTopic` into `newTopic`. Note that once a topic has been changed, you cannot change it back. If the player does not have `originalTopic`, this command will fail silently.
+
+Two toasts are displayed when this command is run (and `dontDisplayToast` is not set to 1); they are displayed asynchronously if `asynchronous` is set. The toasts displayed are controlled by `messageIndex`; the following values are possible:
+
+
+| Index | 1st Message | 2nd Message | Translation |
+|-------|-------------|-------------|-------------|
+| 0 | $TOPIC1が……！| $TOPIC2に変化した！ | |
+| 1 | $TOPIC1し…… | $TOPIC2に成功した！ | |
+| 2 | $TOPIC1の原因を究明 | $TOPIC2した！ | |
+| 3 | $TOPIC1を補正 | $TOPIC2した！ | |
+| 4 | $TOPIC1を高価だと偽り | $TOPIC2させた！ | |
+| 5 | $TOPIC1に対し…… | $TOPIC2と、説得した！ | |
+| 6 | $TOPIC1は…… | $TOPIC2だった！ | |
+| 7 | $TOPIC1を調べて…… | $TOPIC2を感じた！ | |
+| 8 | $TOPIC1が消失 | $TOPIC2を思い出す | |
+
 ## `TOPIC_VANISH` (2B)
 Parameter Code(s): 0015, 8005, 8019
 ## `TOPIC_USING` (2C)
