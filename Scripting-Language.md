@@ -21,9 +21,9 @@ This is a document covering the inner-workings of the scripting language used in
 | 0F | 16 | Unknown | |
 | 10 | 8 | `10int` | |
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
-| 12 | 8 | Unknown | |
+| 12 | 8 | `float`| Stored as an integer and calculated through a convoluted process |
 | 13 | 8 | Unknown | |
-| 14 | 24 | `Vector3` | 3 control structures corresponding to (x, y, z) |
+| 14 | 24 | `Vector3` | 3 `float`s corresponding to (x, y, z) |
 | 15 | 2 | `short` (`varIndex`) | Index into script variables |
 | 16 | 8 * (first four bytes) + 4 | `int[]` | Array of standard control structures |
 | 17 | 8 | Unknown | |
@@ -79,6 +79,18 @@ Defines how the condition should be combined with the next condition.
 | 0x80 | `condition1 && condition2` |
 | 0x81 | `condition1 \|\| condition2` |
 | 0x82 | `condition1` |
+
+## Float Calculation
+Floats are calculated by way of the following algorithm:
+
+```csharp
+int startingInt;
+uint adjustedInt = (uint)startingInt ^ 0x80000000;
+ulong f1 = (F2 & 0xFFFFFFFF00000000L) | adjustedInt;
+double d1 = BitConverter.UInt64BitsToDouble(f1) - BitConverter.UInt64BitsToDouble(F2);
+double d31 = d1 * BitConverter.UInt64BitsToDouble(F0);
+float final = (float)d31
+```
 
 ## Lip Sync Data
 Lip sync data is contained in a byte array composed of two-byte lip sync components. Each component is structured with an initial byte describing mouth shape and a second byte describing the number of frames to hold that mouth shape. The mount shape bytes are as follows:
@@ -631,6 +643,11 @@ Stops a currently playing sound effect specified by `seIndex`.
 
 ## `CAM_ZOOM` (3A)
 Parameter Code(s): 0012, 0012
+
+**Signature: `CAM_ZOOM(float zoomFactor, float zoomSpeed)`**
+
+Zooms the camera in by `zoomFactor` at a rate of `zoomSpeed`. Default `zoomFactor` is 1.0; default `zoomSpeed` seems to be about `0.1`.
+
 ## `CAM_SET` (3B)
 Parameter Code(s): 0005, 000D
 
