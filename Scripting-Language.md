@@ -653,10 +653,15 @@ Parameter Code(s): 0005, 000D
 
 **Signature: `CAM_SET(int cameraHorizontal, Character character)`**
 
-Focuses the camera on a character specified by `characterFocus` from the an angle & distance determined by `cameraHorizontal`. The exact mapping of integer to camera perspective is unknown at this time.
+Focuses the camera on a character specified by `character` from an angle & distance determined by `cameraHorizontal`. The exact mapping of integer to camera perspective is unknown at this time.
 
 ## `CAM_SET2` (3C)
 Parameter Code(s): 0005, 000D, 000D
+
+**Signature: `CAM_SET2(int cameraHorizontal, Character characterLeft, Character characterRight)`**
+
+Much like [`CAM_SET`](#cam-set-3b) except it focuses on two characters rather than one. Note that this function will move characters in order to get them in a shot together, including along the z-axis for some reason. As a result, it can cause some very unexpected behavior when used in scenes where the blocking doesn't already accommodate for it.
+
 ## `CAM_MOVE` (3D)
 Parameter Code(s): 8019, 8019, 800D, 800D, 8014, 8014, 8010, 8010, 8008, 8008, 8005, 8012
 ## `MAPCHG` (3E)
