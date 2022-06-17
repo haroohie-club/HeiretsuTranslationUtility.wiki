@@ -121,7 +121,7 @@ Parameter Code(s): 8019, 8006
 
 **Signature: `FREE([19int unknown], [06int unknown])`**
 
-Seems to "free" the state and return the player to the LOOP state. The parameters are unknown and are never used in game.
+"Frees" the camera to the default position and return the player to the LOOP state where characters are selectable. The parameters are unknown and are never used in game.
 
 ## `EXIT` (05)
 Parameter Code(s): 
