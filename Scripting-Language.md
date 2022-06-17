@@ -7,15 +7,15 @@ This is a document covering the inner-workings of the scripting language used in
 | 01 | 2 | `short` (`string`) | Much like type 15 (varIndex), this is short that indexes into the script variables but is reserved only for dialogue lines (literal strings). |
 | 02 | Specified by first two bytes | `if` | A conditional statement, the exact structure of which is described below |
 | 03 | 12 | `time` (`(int, int, int)`) | Time in frames or seconds. Internally, an initial control code (0x200 for duration in frames & 0x201 for duration in seconds) followed by a standard control structure. In code, use `time_f` for frames and `time_s` for seconds |
-| 04 | 16 | Unknown | |
+| 04 | 16 | `Vector2` | Two 8-byte integer control structures representing `x` and `y` in a two-dimensional coordinate system |
 | 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | `enum Transition` | Specifies a particular type of camera transition; full list found in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13) |
 | 07 | 16 | `addrIndexed` | A 32-bit integer address to another command in the script (line numbers are used when actually writing the script). This is then followed by a 32-bit integer representing a boolean, followed by a standard 8-byte command structure integer. The exact function of this is described in the [`VJUMP`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#vjump-1e) command. |
 | 08 | 8 | `08int` | |
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
-| 0B | 8 | Unknown | |
-| 0C | 8 | `int Color` | 32-bit ARGB color |
+| 0B | 8 | `Volume` | Standard 8-byte control structure representing the volume of a sound |
+| 0C | 8 | `int Color` | Standard 8-byte control structure representing an ARGB color |
 | 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
@@ -569,9 +569,11 @@ Enables (`TRUE`) or disables (`FALSE`) the game clock. When `TRUE`, the game clo
 ## `BGM` (36)
 Parameter Code(s): 0005, 800B, 8003, 8003
 
-**Invocation: `BGM(int bgmIndex)`**
+**Invocation: `BGM(int bgmIndex, [Volume int volume], [time crossFade], [time wait])`**
 
-Plays background music denoted by `bgmIndex`. The full array of these is defined in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
+Plays background music denoted by `bgmIndex`. Optionally, a `volume` can be specified (min 0, max 100). Additionally, a `wait` time can be specified before the sound begins (note that this wait occurs synchronously). Finally, if music is already playing, specifying a `crossFade` time will determine how long the currently playing song will fade out while the specified song fades in.
+
+The full array of `bgmIndex` options is defined in (FFFF/0,54)/dat-0002 but is listed here for easy reference:
 
 | Index | Track ID | Track Name |
 | 0 | BGM_NULL | N/A |
