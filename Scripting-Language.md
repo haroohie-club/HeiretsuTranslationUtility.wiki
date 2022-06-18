@@ -664,6 +664,20 @@ Much like [`CAM_SET`](#cam-set-3b) except it focuses on two characters rather th
 
 ## `CAM_MOVE` (3D)
 Parameter Code(s): 8019, 8019, 800D, 800D, 8014, 8014, 8010, 8010, 8008, 8008, 8005, 8012
+
+**Signature: `CAM_MOVE([19int mode], [19int predefinedView], [Character gazingCharacter], [Character unusedForSomeReason], [Vector3 gazingVector], [Vector3 viewVector], [10int gazingUnknown], [10int viewUnknown], [08int unknown3], [08int unknown4], [int cameraHorizontal], [float cameraSpeed])`**
+
+`CAM_MOVE` is a quite complex command. Its behavior depends on `mode`. Regardless of mode, the goal of `CAM_MOVE` is to define both a "gazing point" (where the camera is looking) and a "view point" (where the camera is looking from).
+
+The mode switch:
+* When `mode` is 0 (default), `CAM_MOVE` defines both the gazing point and the view point.
+* When `mode` is 1, `CAM_MOVE` only defines the gazing point.
+* When `mode` is 2, `CAM_MOVE` places the current view point as the gazing point and then sets the view point to the provided point.
+* When `mode` is 3, `CAM_MOVE` seems to switch to a `predefinedView` state.
+
+A few notes:
+* `Character`s are never valid view points; they are only valid as gazing points (despite being accepted twice??? I cannot explain this). Instead, when using `Character` in `mode` 0, provide `chr` as in `CAM_SET`.
+
 ## `MAPCHG` (3E)
 Parameter Code(s): 0005
 ## `MAPCHG_ID` (3F)
