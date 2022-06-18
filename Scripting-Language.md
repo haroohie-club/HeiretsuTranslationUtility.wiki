@@ -11,7 +11,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 05 | 8 | `int` | Standard control structure |
 | 06 | 8 | `enum Transition` | Specifies a particular type of camera transition; full list found in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13) |
 | 07 | 16 | `addrIndexed` | A 32-bit integer address to another command in the script (line numbers are used when actually writing the script). This is then followed by a 32-bit integer representing a boolean, followed by a standard 8-byte command structure integer. The exact function of this is described in the [`VJUMP`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#vjump-1e) command. |
-| 08 | 8 | `08int` | |
+| 08 | 8 | `degrees` | An integer angle measured in degrees |
 | 09 | 8 | Unknown | |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | `Volume` | Standard 8-byte control structure representing the volume of a sound |
@@ -668,9 +668,9 @@ Much like [`CAM_SET`](#cam-set-3b) except it focuses on two characters rather th
 ## `CAM_MOVE` (3D)
 Parameter Code(s): 8019, 8019, 800D, 800D, 8014, 8014, 8010, 8010, 8008, 8008, 8005, 8012
 
-**Signature: `CAM_MOVE([19int mode], [19int predefinedView], [Character gazingCharacter], [Character unusedForSomeReason], [Vector3 gazingVector], [Vector3 viewVector], [PreVec gazingPreVec], [PreVec viewPreVec], [08int unknown3], [08int unknown4], [int cameraHorizontal], [float cameraSpeed])`**
+**Signature: `CAM_MOVE([19int mode], [19int predefinedView], [Character gazingCharacter], [Character unusedForSomeReason], [Vector3 gazingVector], [Vector3 viewVector], [PreVec gazingPreVec], [PreVec viewPreVec], [degrees gazingAngleDelta], [degrees viewingAngleDelta], [int cameraHorizontal], [float cameraSpeed])`**
 
-`CAM_MOVE` is a quite complex command. Its behavior depends on `mode`. Regardless of mode, the goal of `CAM_MOVE` is to define both a "gazing point" (where the camera is looking) and a "view point" (where the camera is looking from).
+`CAM_MOVE` is a quite complex command. Its behavior depends on `mode`. Regardless of mode, the goal of `CAM_MOVE` is to define both a "gazing point" (where the camera is looking) and a "view point" (where the camera is looking from). The speed of at which this takes place is defined by `cameraSpeed` (default 0.1).
 
 The mode switch:
 * When `mode` is 0 (default), `CAM_MOVE` defines both the gazing point and the view point.
@@ -679,7 +679,8 @@ The mode switch:
 * When `mode` is 3, `CAM_MOVE` seems to switch to a `predefinedView` state.
 
 A few notes:
-* `Character`s are never valid view points; they are only valid as gazing points (despite being accepted twice??? I cannot explain this). Instead, when using `Character` in `mode` 0, provide `chr` as in `CAM_SET`.
+* `Character`s are never valid view points; they are only valid as gazing points (despite being accepted twice??? I cannot explain this). Instead, when using `Character` in `mode` 0, provide `cameraHorizontal` as in `CAM_SET`.
+* `gazingAngleDelta` and `viewingAngleDelta` must be used together and can only be used in `mode`s 1 & 2 where they will adjust the gazing or viewing point by the angle specified.
 
 ## `MAPCHG` (3E)
 Parameter Code(s): 0005
