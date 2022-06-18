@@ -85,6 +85,8 @@ Floats are calculated by way of the following algorithm:
 
 ```csharp
 int startingInt;
+ulong F2 = 0x4330000080000000L;
+ulong F0 = 0x3F50000000000000L;
 uint adjustedInt = (uint)startingInt ^ 0x80000000;
 ulong f1 = (F2 & 0xFFFFFFFF00000000L) | adjustedInt;
 double d1 = BitConverter.UInt64BitsToDouble(f1) - BitConverter.UInt64BitsToDouble(F2);
@@ -96,6 +98,7 @@ float final = (float)d31
 Lip sync data is contained in a byte array composed of two-byte lip sync components. Each component is structured with an initial byte describing mouth shape and a second byte describing the number of frames to hold that mouth shape. The mount shape bytes are as follows:
 
 | Byte | Code | Mouth Shape |
+|------|------|-------------|
 | 01 | s | Closed mouth |
 | 02 | a | Mouth pronouncing the Japanese vowel "a" (あ) |
 | 03 | i | Mouth pronouncing the Japanese vowel "i" (い) |
