@@ -19,7 +19,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
-| 10 | 8 | `10int` | |
+| 10 | 8 | `PreVec` | Appears to be an index into an array of 512 pre-calculated Vector3s which are only findable via memory-viewing in Dolphin (probably are defined somewhere in world data). Don't use these. If you need to change a spot in the game that uses one, debug to find what Vector3 it corresponds to and use that instead. |
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | `float`| Stored as an integer and calculated through a convoluted process |
 | 13 | 8 | Unknown | |
@@ -668,7 +668,7 @@ Much like [`CAM_SET`](#cam-set-3b) except it focuses on two characters rather th
 ## `CAM_MOVE` (3D)
 Parameter Code(s): 8019, 8019, 800D, 800D, 8014, 8014, 8010, 8010, 8008, 8008, 8005, 8012
 
-**Signature: `CAM_MOVE([19int mode], [19int predefinedView], [Character gazingCharacter], [Character unusedForSomeReason], [Vector3 gazingVector], [Vector3 viewVector], [10int gazingUnknown], [10int viewUnknown], [08int unknown3], [08int unknown4], [int cameraHorizontal], [float cameraSpeed])`**
+**Signature: `CAM_MOVE([19int mode], [19int predefinedView], [Character gazingCharacter], [Character unusedForSomeReason], [Vector3 gazingVector], [Vector3 viewVector], [PreVec gazingPreVec], [PreVec viewPreVec], [08int unknown3], [08int unknown4], [int cameraHorizontal], [float cameraSpeed])`**
 
 `CAM_MOVE` is a quite complex command. Its behavior depends on `mode`. Regardless of mode, the goal of `CAM_MOVE` is to define both a "gazing point" (where the camera is looking) and a "view point" (where the camera is looking from).
 
@@ -730,7 +730,7 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
-**Signature: `TURN<ENTITY>([08int unknown], [CHARACTER character], [Vector3 unknown], [10int unknown], [int unknown])`**
+**Signature: `TURN<ENTITY>([08int unknown], [CHARACTER character], [Vector3 unknown], [PreVec unknown], [int unknown])`**
 
 Turns a character in a direction. Most parameters are unknown, but `character` turns the character toward a different character. `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
 
