@@ -701,7 +701,7 @@ Parameter Code(s): 0005, 0005
 
 **Signature: `MAPCHG_DT(int unused1, int unused2)`**
 
-Soft-locks the game.
+Soft-locks the game. At one point, may have allowed changing the map based on date/time, but this feature was probably removed when it was decided they wouldn't be encoding that information in scripts as much.
 
 ## `MAPCHG_SYS` (41)
 Parameter Code(s): 0005, 0005
