@@ -762,12 +762,17 @@ Adds an entry to the timeline. Timeline entries and their corresponding flags ar
 ## `APPEAR` (4C)
 Parameter Code(s): 800A
 
-**Signature: `APPEAR<ENTITY>([bool appear])`**
+**Signature: `APPEAR<CHARACTER>([bool appear])`**
 
-Makes an entity visible(`APPEAR<ENTITY>(TRUE)`) or invisible (`APPEAR<ENTITY>(FALSE)`). Defaults to TRUE.
+Makes an entity visible(`APPEAR<CHARACTER>(TRUE)`) or invisible (`APPEAR<CHARACTER>(FALSE)`). Defaults to TRUE.
 
 ## `PLACE` (4D)
 Parameter Code(s): 8014, 8010
+
+**Signature: `PLACE<CHARACTER>([Vector3 vectorLocation], [PreVec preVecLocation])`**
+
+Places a character at a particular point in space which you can specify as either a Vector3 or a pre-calculated vector.
+
 ## `LOOK` (4E)
 Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 ## `GAZE` (4F)
