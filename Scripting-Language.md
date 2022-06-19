@@ -755,7 +755,7 @@ Sets a flag, but it's unknown what that flag does.
 ## `TL_ADD` (4B)
 Parameter Code(s): 0001, 0019, 800A, 0015
 
-**Signature: `TL_ADD(string tlEntryName, 19int tlExcitement, [bool stayOnScreen], $tlFlagVariable)**
+**Signature: `TL_ADD(string tlEntryName, 19int tlExcitement, [bool stayOnScreen], $tlFlagVariable)`**
 
 Adds an entry to the timeline. Timeline entries and their corresponding flags are defined in (FFFF/0,83)/dat-0066. `tlExcitement` relates to how much fanfare is played when the timeline event is added: a value of 3 will cause an extra animation on the photo and a bit more sound while a value of 1 will not animate the photo and have less sound. Finally, `stayOnScreen` TRUE will force the timeline to be dismissed manually while FALSE will auto-dismiss it.
 
