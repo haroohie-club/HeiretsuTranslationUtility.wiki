@@ -715,12 +715,19 @@ Game time will never be preserved when using this command.
 ## `EV_START` (42)
 Parameter Code(s): 0005, 8016, 8005, 8005
 
-**Signature: `EV_START(int eventNumber, [int[] unknown], [int unknown], [int (var) unknownLabel])`**
+**Signature: `EV_START(int eventNumber, [int[] chapters], [int allowSkip], [int otherFlags])`**
 
-Starts playing event number `eventNumber` in the loaded MCB sub-archive. All other parameters have unknown functions at this time.
+Starts playing event number `eventNumber` in the loaded MCB sub-archive. For events with multiple chapters, use `chapters` to specify which ones should play and the order they should play in (leaving off will play all chapters in order).
+
+Setting `allowSkip` to 0 will turn off the ability to skip the cutscene. It defaults to 1. There are also other flags that can be provided, but their function is unknown.
 
 ## `EV_STOP` (43)
 Parameter Code(s): 
+
+**Signature: `EV_STOP()`**
+
+Stops the currently playing event.
+
 ## `IR_ID` (44)
 Parameter Code(s): 000D, 800E, 8018, 0005, 8001
 ## `IR_CHAP` (45)
