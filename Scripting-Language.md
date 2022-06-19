@@ -684,12 +684,34 @@ A few notes:
 
 ## `MAPCHG` (3E)
 Parameter Code(s): 0005
+
+**Signature: `MAPCHG(int mapIndex)`**
+
+Never used in-game, likely because of how unwieldy it is. Switches to a map determined by cross-referencing `mapIndex` into several arrays in memory. There isn't really a good way to know which map you're changing to based on the index. Use [`MAPCHG_ID`](#mapchg_id-3f) instead.
+
 ## `MAPCHG_ID` (3F)
 Parameter Code(s): 0015, 8019
+
+**Signature: `MAPCHG_ID($mapName, 19int preserveTime)**
+
+Switches to a map identified by an ID variable. These variables are defined in (FFFF/000,062)/dat-00018 as a look-up table between the name and their `MAPCHG_SYS` values. Additionally, one can set `preserveTime` to 1 to preserve the current time across the map change. Setting `preserveTime` to 0 has an unknown effect, but these effects can be preserved by specifying both as in `MAPCHG_ID($mapName, 19lit 0, 19lit 1)`.
+
 ## `MAPCHG_DT` (40)
 Parameter Code(s): 0005, 0005
+
+**Signature: `MAPCHG_DT(int unused1, int unused2)`**
+
+Soft-locks the game.
+
 ## `MAPCHG_SYS` (41)
 Parameter Code(s): 0005, 0005
+
+**Signature: `MAPCHG_SYS(int parentLoc, int childLoc)`**
+
+Directly calls the system's internal `MapChange` function using the internal parameters. The parameters relate to the MCB IDs of the map where the map called is 4xyy where x is the `parentLoc` and yy is the `childLoc` (both in hex). For example, the title screen lives in MCB 4002 and thus is called by `MAPCHG_SYS(0, 2)`, while the first map in the game is MCB 4200 and thus is called by `MAPCHG_SYS(2, 0)`. As a fun bonus, the Special Edition main screen can be called using this function with `MAPCHG_SYS(0, 13)` as it lives in MCB 400D.
+
+Game time will never be preserved when using this command.
+
 ## `EV_START` (42)
 Parameter Code(s): 0005, 8016, 8005, 8005
 
