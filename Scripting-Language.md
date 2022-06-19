@@ -740,6 +740,11 @@ Parameter Code(s):
 Parameter Code(s): 0007
 ## `TIME` (49)
 Parameter Code(s): 0005, 8019
+
+**Signature: `TIME(int timeIncrement, 19int dontAnimateClock)`**
+
+Increments the in-game clock by `timeIncrement` minutes. Set `dontAnimateClock` to 1 (default is 0) to suppress the fade slide time change animation.
+
 ## `HM` (4A)
 Parameter Code(s): 0005, 8019
 ## `TL_ADD` (4B)
