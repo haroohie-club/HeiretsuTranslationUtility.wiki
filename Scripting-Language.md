@@ -741,14 +741,24 @@ Parameter Code(s): 0007
 ## `TIME` (49)
 Parameter Code(s): 0005, 8019
 
-**Signature: `TIME(int timeIncrement, 19int dontAnimateClock)`**
+**Signature: `TIME(int timeIncrement, [19int dontAnimateClock])`**
 
 Increments the in-game clock by `timeIncrement` minutes. Set `dontAnimateClock` to 1 (default is 0) to suppress the fade slide time change animation.
 
 ## `HM` (4A)
 Parameter Code(s): 0005, 8019
+
+**Signature: `HM(int unknown, [19int unused])`**
+
+Sets a flag, but it's unknown what that flag does.
+
 ## `TL_ADD` (4B)
 Parameter Code(s): 0001, 0019, 800A, 0015
+
+**Signature: `TL_ADD(string tlEntryName, 19int tlExcitement, [bool stayOnScreen], $tlFlagVariable)**
+
+Adds an entry to the timeline. Timeline entries and their corresponding flags are defined in (FFFF/0,83)/dat-0066. `tlExcitement` relates to how much fanfare is played when the timeline event is added: a value of 3 will cause an extra animation on the photo and a bit more sound while a value of 1 will not animate the photo and have less sound. Finally, `stayOnScreen` TRUE will force the timeline to be dismissed manually while FALSE will auto-dismiss it.
+
 ## `APPEAR` (4C)
 Parameter Code(s): 800A
 
