@@ -692,9 +692,9 @@ Never used in-game, likely because of how unwieldy it is. Switches to a map dete
 ## `MAPCHG_ID` (3F)
 Parameter Code(s): 0015, 8019
 
-**Signature: `MAPCHG_ID($mapName, 19int preserveTime)**
+**Signature: `MAPCHG_ID($mapName, 19int preserveTimeOrIgnoreFlags)**
 
-Switches to a map identified by an ID variable. These variables are defined in (FFFF/000,062)/dat-00018 as a look-up table between the name and their `MAPCHG_SYS` values. Additionally, one can set `preserveTime` to 1 to preserve the current time across the map change. Setting `preserveTime` to 0 has an unknown effect, but these effects can be preserved by specifying both as in `MAPCHG_ID($mapName, 19lit 0, 19lit 1)`.
+Switches to a map identified by an ID variable. These variables are defined in (FFFF/000,062)/dat-00018 as a look-up table between the name and their `MAPCHG_SYS` values. Additionally, one can set `preserveTimeOrIgnoreFlags` to 1 to preserve the current time across the map change. Setting `preserveTimeOrIgnoreFlags` to 0 causes the normal LFLG_DISP checks to be skipped. These effects can be preserved by specifying both as in `MAPCHG_ID($mapName, 19lit 0, 19lit 1)`.
 
 ## `MAPCHG_DT` (40)
 Parameter Code(s): 0005, 0005
