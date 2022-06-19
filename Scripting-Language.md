@@ -764,7 +764,7 @@ Parameter Code(s): 800A
 
 **Signature: `APPEAR<ENTITY>([bool appear])`**
 
-Makes an entity visible(`APPEAR<ENTITY>(TRUE)`) or invisible (`APPEAR<ENTITY>(FALSE)`).
+Makes an entity visible(`APPEAR<ENTITY>(TRUE)`) or invisible (`APPEAR<ENTITY>(FALSE)`). Defaults to TRUE.
 
 ## `PLACE` (4D)
 Parameter Code(s): 8014, 8010
