@@ -19,7 +19,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 0D | 8 | `enum Character` | References a particular character model |
 | 0E | 8 | `0Eint` | |
 | 0F | 16 | Unknown | |
-| 10 | 8 | `PreVec` | Appears to be an index into an array of 512 pre-calculated `Vector3`s which are only findable via memory-inspection in Dolphin (probably are defined somewhere in world data). Don't use these. If you need to change a spot in the game that uses one, debug to find what `Vector3` it corresponds to and use that instead. |
+| 10 | 8 | `PreVec` | An index into an array of 512 pre-calculated `Vector3`s which are defined in the map's map data file. |
 | 11 | 8 * (first four bytes) + 4 | Unknown | |
 | 12 | 8 | `float`| Stored as an integer and calculated through a convoluted process |
 | 13 | 8 | Unknown | |
