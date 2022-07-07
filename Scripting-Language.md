@@ -12,7 +12,7 @@ This is a document covering the inner-workings of the scripting language used in
 | 06 | 8 | `enum Transition` | Specifies a particular type of camera transition; full list found in [`FT_EFCT_ST`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13) |
 | 07 | 16 | `addrIndexed` | A 32-bit integer address to another command in the script (line numbers are used when actually writing the script). This is then followed by a 32-bit integer representing a boolean, followed by a standard 8-byte command structure integer. The exact function of this is described in the [`VJUMP`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#vjump-1e) command. |
 | 08 | 8 | `degrees` | An integer angle measured in degrees |
-| 09 | 8 | Unknown | |
+| 09 | 8 | `enum Expression` | Standard 8-byte control structure representing a particular facial expression |
 | 0A | 4 | `bool` | 32-bit integer used as a boolean |
 | 0B | 8 | `Volume` | Standard 8-byte control structure representing the volume of a sound |
 | 0C | 8 | `int Color` | Standard 8-byte control structure representing an ARGB color |
@@ -785,19 +785,27 @@ Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
 
 **Signature: `GAZE<CHARACTER>(bool actuallyLook, Character character, Vector3 point, PreVec preVecPoint, int speed, int unknown, 0Eint unknown)`**
 
-With no parameters specified, this causes a character to look at the camera. The parameters `character`, `point`, and `preVecPoint` all specify locations for the character to look. The parameters `speed` and `asyncSpeed` both specify the time it takes for the look to complete (0 - never, 1 - normal, 2 - instant) and incurs a wait time while the look is executed (the default is to execute asynchronously). `actuallyLook` is pretty much unnecessary &ndash; `GAZE<CHARACTER>(TRUE, PreVec[lit 400])` seems to be equivalent to `GAZE<CHARACTER>(PreVec[lit 400])` and `GAZE<CHARACTER>(FALSE)` seems to be equivalent to `GAZE<CHARACTER>()`.
+With no parameters specified, this causes a character to look at the camera. The parameters `character`, `point`, and `preVecPoint` all specify locations for the character to look. The parameter `speed` specifies the time it takes for the look to complete (0 - never, 1 - normal, 2 - instant) and incurs a wait time while the look is executed (the default is to execute asynchronously). `actuallyLook` is pretty much unnecessary &ndash; `GAZE<CHARACTER>(TRUE, PreVec[lit 400])` seems to be equivalent to `GAZE<CHARACTER>(PreVec[lit 400])` and `GAZE<CHARACTER>(FALSE)` seems to be equivalent to `GAZE<CHARACTER>()`.
 
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
-**Signature: `TURN<ENTITY>([08int unknown], [CHARACTER character], [Vector3 unknown], [PreVec unknown], [int unknown])`**
+**Signature: `TURN<CHARACTER>([degrees turnAngle], [CHARACTER character], [Vector3 turnTowardPoint], [PreVec turnTowardPrevec], [int speed])`**
 
-Turns a character in a direction. Most parameters are unknown, but `character` turns the character toward a different character. `ENTITY` is required for the function to execute. The first four parameters are mutually exclusive, but all can have the integer follow them.
+Turns a character in a direction. `turnAngle` defines how many degrees the character should turn (rotating about the upward axis), while `character`, `turnTowardPoint`, and `turnTowardPrevec` all turn the character toward a location. `speed` represents the speed at which the turn is executed and follows the same pattern as the parameter for [`GAZE`](#gaze-4f).
 
 ## `BLINK` (51)
 Parameter Code(s): 800A
+
+**Signature: `BLINK<CHARACTER>(bool actuallyBlink)`**
+
+Causes a character to blink. If `actuallyBlink` is set to `FALSE`, the character will not blink.
+
 ## `FACE` (52)
 Parameter Code(s): 0009, 8029, 802A
+
+
+
 ## `MOTION` (53)
 Parameter Code(s): 0005, 8013, 8005, 8005, 8005
 ## `ALGO` (54)
