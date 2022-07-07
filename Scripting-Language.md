@@ -775,8 +775,18 @@ Places a character at a particular point in space which you can specify as eithe
 
 ## `LOOK` (4E)
 Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
+
+**Signature: `LOOK<CHARACTER>(bool unknown, Character character, Vector3 point, PreVec preVecPoint, int unknown, int unknown, 0Eint unknown)`**
+
+This command is an alias for the [GAZE](#gaze-4f) command.
+
 ## `GAZE` (4F)
 Parameter Code(s): 800A, 800D, 8014, 8010, 8005, 8005, 800E
+
+**Signature: `GAZE<CHARACTER>(bool actuallyLook, Character character, Vector3 point, PreVec preVecPoint, int speed, int unknown, 0Eint unknown)`**
+
+With no parameters specified, this causes a character to look at the camera. The parameters `character`, `point`, and `preVecPoint` all specify locations for the character to look. The parameters `speed` and `asyncSpeed` both specify the time it takes for the look to complete (0 - never, 1 - normal, 2 - instant) and incurs a wait time while the look is executed (the default is to execute asynchronously). `actuallyLook` is pretty much unnecessary &ndash; `GAZE<CHARACTER>(TRUE, PreVec[lit 400])` seems to be equivalent to `GAZE<CHARACTER>(PreVec[lit 400])` and `GAZE<CHARACTER>(FALSE)` seems to be equivalent to `GAZE<CHARACTER>()`.
+
 ## `TURN` (50)
 Parameter Code(s): 8008, 800D, 8014, 8010, 8005
 
