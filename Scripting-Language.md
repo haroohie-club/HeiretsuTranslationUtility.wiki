@@ -278,7 +278,7 @@ Parameter Code(s):
 
 **Signature: `OL()`**
 
-Equivalent to [`FT_EFCT_ST(06lit 1)`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13). Likely stands for "overlap."
+Equivalent to [`FT_EFCT_ST(06lit 1)`](https://github.com/haroohie-club/HeiretsuTranslationUtility/wiki/Scripting-Language/#ft_efct_st-13). Stands for "overlap."
 
 ## `OL_END` (16)
 Parameter Code(s): 
