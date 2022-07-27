@@ -804,7 +804,9 @@ Causes a character to blink. If `actuallyBlink` is set to `FALSE`, the character
 ## `FACE` (52)
 Parameter Code(s): 0009, 8029, 802A
 
+**Signature: `FACE<CHARACTER>(Expression expression, TearsBool tears, BlushBool blush)`**
 
+Changes the facial expression of `CHARACTER`. Every character has ten facial expressions (0-9). Additionally, specify `tears` or `blush` to `TRUE` to add tears or blushing effects.
 
 ## `MOTION` (53)
 Parameter Code(s): 0005, 8013, 8005, 8005, 8005
