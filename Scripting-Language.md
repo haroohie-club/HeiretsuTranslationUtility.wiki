@@ -33,8 +33,8 @@ This is a document covering the inner-workings of the scripting language used in
 | 1B | 8 | Unknown | |
 | 1C | 2 | Unknown | |
 | 1D | Specified by first four bytes | `LIPSYNC` | An array of lip sync data. |
-| 29 | 8 | Unknown | |
-| 2A | 8 | Unknown | |
+| 29 | 8 | `TearsBool` | A boolean value only used by the `FACE` command to specify whether tears should appear in the facial expression or not |
+| 2A | 8 | `BlushBool` | A boolean value only used by the `FACE` command to specify whether blush should appear in the facial expression or not |
 
 Parameters frequently have their values determined by a standard control structure (one integer followed by a value). The most basic example of this can be seen in parameter type 0x05. The control codes effects are as follows:
 
